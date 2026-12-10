@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { BotonWhatsApp } from "./BotonWhatsApp";
+import { contactos } from "@/lib/contacto";
 import { cn } from "@/lib/utils";
 
 const CATEGORIAS = {
@@ -143,10 +145,25 @@ export default function Ayuda({ paisaje }: { paisaje: ReactNode }) {
             ))}
           </div>
           {!visibles.length && (
-            <p className="nada">
-              <b>No encontramos nada con eso.</b> Escribinos y te ayuda una
-              persona.
-            </p>
+            <div className="nada">
+              <h2>No encontramos algo similar a tu consulta</h2>
+              <p>Escribinos por WhatsApp y te ayuda una persona.</p>
+              <div>
+                {[
+                  { ...contactos.soporte, area: "soporte" },
+                  { ...contactos.administracion, area: "administracion" },
+                ].map((c) => (
+                  <BotonWhatsApp
+                    key={c.area}
+                    href={`${c.whatsapp}?text=${encodeURIComponent(`¡Hola! Necesito ayuda con: ${texto.trim()}`)}`}
+                    area={c.area}
+                    etiqueta={`ayuda_sin_resultados_${c.area}`}
+                  >
+                    {c.nombre}: {c.numero.replace("+54 ", "")}
+                  </BotonWhatsApp>
+                ))}
+              </div>
+            </div>
           )}
         </div>
       </section>

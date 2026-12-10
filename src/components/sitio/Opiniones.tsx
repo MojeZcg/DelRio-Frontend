@@ -51,7 +51,7 @@ export default function Opiniones() {
         io.disconnect();
         pedir().then(mostrar, () => {});
       },
-      { rootMargin: "1500px" },
+      { rootMargin: "800px" },
     );
     io.observe(s);
     return () => {
@@ -123,17 +123,24 @@ export default function Opiniones() {
 
   const parar = () => (parado.current = true);
   const nota = datos?.nota.toLocaleString("es-AR");
-  const opiniones = datos?.opiniones ?? [];
+  const opiniones = [...(datos?.opiniones ?? [])].sort(
+    (a, b) => b.nota - a.nota,
+  );
 
   return (
     <section
       ref={seccion}
       className={cn("ops", visto && "visto", !opiniones.length && "ops-sin")}
-      aria-label="Opiniones de clientes"
+      aria-labelledby="opiniones"
     >
+      <div className="ops-h">
+        <h2 id="opiniones">Lo que dicen nuestros clientes</h2>
+        <p>
+          Reseñas publicadas en <span translate="no">Google Maps</span>.
+        </p>
+      </div>
       <div className="ops-g">
         <div className="ops-p">
-          <h2>Lo que dicen nuestros clientes</h2>
           {datos && datos.nota > 0 ? (
             <>
               <p className="ops-n">
@@ -148,10 +155,7 @@ export default function Opiniones() {
               >
                 <i>★★★★★</i>
               </p>
-              <p>
-                {datos.total} opiniones en{" "}
-                <span translate="no">Google Maps</span>.
-              </p>
+              <p>Promedio de {datos.total} opiniones</p>
             </>
           ) : (
             <p className="ops-v">
@@ -254,7 +258,7 @@ export default function Opiniones() {
               </div>
             </div>
             <p className="ops-a">
-              Selección de opiniones ordenadas por relevancia. Google no
+              Selección de Google, primero las mejor calificadas. Google no
               verifica las reseñas.
             </p>
           </div>
