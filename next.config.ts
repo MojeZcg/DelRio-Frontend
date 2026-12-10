@@ -47,13 +47,13 @@ const contentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.0.128"],
-  experimental: {
-    // Inlinea el CSS en el HTML: elimina el request render-blocking
-    // de la cadena crítica y mejora FCP/LCP.
-    inlineCss: true,
-  },
   async headers() {
     const headers = [...securityHeaders];
+
+    // La vista previa del rediseño no se indexa; el sitio real, sí.
+    if (process.env.NEXT_PUBLIC_VISTA_PREVIA) {
+      headers.push({ key: "X-Robots-Tag", value: "noindex, nofollow" });
+    }
 
     if (process.env.NODE_ENV === "production") {
       headers.push({

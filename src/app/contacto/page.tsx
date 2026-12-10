@@ -1,19 +1,16 @@
-import ContactImage from "@/components/contactpage/ContactImage";
-import { Separator } from "@/components/ui/separator";
-import Link from "next/link";
 import ContactForm from "@/components/contactpage/ContactForm";
-import { FileCog, BadgeDollarSign, Wrench, Phone } from "lucide-react";
+import Animaciones from "@/components/sitio/Animaciones";
+import { BotonWhatsApp } from "@/components/sitio/BotonWhatsApp";
+import { Cabecera } from "@/components/sitio/secciones";
 import { contactos } from "@/lib/contacto";
-import FijoCopy from "@/components/FijoCopy";
-import { TrackedContactLink } from "@/components/analytics/TrackedContactLink";
 
 export const metadata = {
-  title: "DelRio Internet | Conectate con nosotros",
+  title: "DelRio Internet | Contacto",
   description:
-    "¿Tienes dudas o necesitas asesoría? En Internet DelRio estamos para ayudarte. Contáctanos y recibe atención personalizada, soporte confiable y toda la información que necesitas para elegir el plan ideal.”",
+    "¿Tenés dudas o necesitás asesoramiento? En DelRio Internet te atendemos por WhatsApp, por teléfono o en nuestra oficina de Perdriel, Mendoza.",
   keywords: [
     "contratar internet en Mendoza",
-    "contratar internet en Pedriel",
+    "contratar internet en Perdriel",
     "contacto proveedor de internet Mendoza",
     "soporte técnico internet Mendoza",
     "atención al cliente internet Mendoza",
@@ -29,151 +26,106 @@ export const metadata = {
   publisher: "DelRio Internet",
 };
 
+const CANALES = [
+  {
+    ...contactos.comercial,
+    detalle: "Planes, cobertura y altas nuevas",
+    area: "comercial",
+    mensaje:
+      "¡Hola! Quiero recibir información sobre los planes de internet para mi hogar o empresa.",
+  },
+  {
+    ...contactos.soporte,
+    detalle: "Cortes, lentitud o configuración del WiFi",
+    area: "soporte",
+    mensaje: "¡Hola! Necesito ayuda con mi servicio de internet.",
+  },
+  {
+    ...contactos.administracion,
+    detalle: "Facturas, pagos y cambios de titular",
+    area: "administracion",
+    mensaje: "¡Hola! Tengo una consulta administrativa.",
+  },
+];
+
 export default function ContactPage() {
   return (
-    <main className="flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-linear-to-tl from-slate-950 via-slate-900 to-(--delrio-dark) pt-22 text-white">
-      <div className="px-6 py-10 2xl:py-14">
-        <div className="flex items-center justify-center gap-24">
-          <div className="relative z-10 w-full max-w-xl text-center">
-            <h1 className="mb-3 bg-clip-text text-5xl font-bold text-white">
-              Contactanos
-            </h1>
-            <p className="mb-4 text-sm text-gray-300">
-              Contactanos y conectate con nosotros al instante. Completá el
-              formulario para una atención más personalizada.
-            </p>
-
-            <ContactForm />
+    <div className="v4 con">
+      <main>
+        <Cabecera momento="noche">
+          <h1>Contactanos</h1>
+          <p>Elegí el área y escribinos por WhatsApp.</p>
+        </Cabecera>
+        <section className="canales">
+          <div className="wrap">
+            <ul>
+              {CANALES.map((c) => (
+                <li key={c.area}>
+                  <BotonWhatsApp
+                    href={`${c.whatsapp}?text=${encodeURIComponent(c.mensaje)}`}
+                    area={c.area}
+                    etiqueta={`contacto_${c.area}`}
+                    className=""
+                  >
+                    <h2>{c.nombre}</h2>
+                    <p>{c.detalle}</p>
+                    <b>
+                      {c.numero
+                        .replace("+54 ", "")
+                        .replace(/(\d{3}) (\d{3})(\d{4})/, "$1 $2 $3")}
+                    </b>
+                    <span>Escribir por WhatsApp</span>
+                  </BotonWhatsApp>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ContactImage />
-        </div>
-        <Separator className="mt-14 mb-10" />
-
-        {/* Contacto directo */}
-        <div className="text-center text-gray-300">
-          <div className="mb-1 flex items-center justify-center gap-2">
-            <FileCog className="h-4 w-4 text-[#6d8cff]" />
-            <div>
-              <strong>Administración:</strong>{" "}
-              <TrackedContactLink
-                title="Contacto Administración DelRio Internet"
-                target="_blank"
-                rel="noopener noreferrer"
-                href={`${contactos.administracion.whatsapp}?text=${encodeURIComponent("Hola! Quiero contratar el servicio de internet.")}`}
-                contactType="whatsapp"
-                contactArea="administracion"
-                contactLabel="contacto_administracion"
-                className="text-[#6d8cff] hover:underline"
-              >
-                {contactos.administracion.numero}
-              </TrackedContactLink>
-            </div>
-          </div>
-
-          <div className="mb-1 flex items-center justify-center gap-2">
-            <BadgeDollarSign className="h-4 w-4 text-[#6d8cff]" />
-            <div>
-              <strong>Comercial:</strong>{" "}
-              <TrackedContactLink
-                title="Contacto Comercial DelRio Internet"
-                target="_blank"
-                rel="noopener noreferrer"
-                href={`${contactos.comercial.whatsapp}?text=${encodeURIComponent("Hola! Quiero recibir información sobre los planes de internet para mi hogar o empresa.")}`}
-                contactType="whatsapp"
-                contactArea="comercial"
-                contactLabel="contacto_comercial"
-                className="text-[#6d8cff] hover:underline"
-              >
-                {contactos.comercial.numero}
-              </TrackedContactLink>
-            </div>
-          </div>
-
-          <div className="mb-1 flex items-center justify-center gap-2">
-            <Wrench className="h-4 w-4 text-[#6d8cff]" />
-            <div>
-              <strong>Soporte Técnico:</strong>{" "}
-              <TrackedContactLink
-                title="Soporte tecnico DelRio Internet"
-                target="_blank"
-                rel="noopener noreferrer"
-                href={`${contactos.soporte.whatsapp}?text=${encodeURIComponent(
-                  "Hola! Necesito asistencia técnica con mi servicio de internet.",
-                )}`}
-                contactType="whatsapp"
-                contactArea="soporte"
-                contactLabel="contacto_soporte"
-                className="text-[#6d8cff] hover:underline"
-              >
-                {contactos.soporte.numero}
-              </TrackedContactLink>
-            </div>
-          </div>
-          <div className="mb-1 flex items-center justify-center gap-2">
-            <Phone className="h-4 w-4 text-[#6d8cff]" />
-            <div className="flex gap-2">
-              <strong>Telefono Fijo:</strong>
-              <span className="text-[#6d8cff]">
-                {" "}
-                <FijoCopy />
-              </span>
-            </div>
-          </div>
-          <p className="mt-4">
-            ✉️ <strong>Correo:</strong>{" "}
-            <Link
-              title="Mail Administración DelRio Internet"
-              target="_blank"
-              rel="noopener noreferrer"
-              href="mailto:administracion@delriointernet.com.ar"
-              className="text-[#6d8cff] hover:underline"
-            >
-              {contactos.emails.administracion}
-            </Link>
-          </p>
-          <p className="mt-2 text-sm text-gray-400">
-            Horario de atención: {contactos.fisico.horario}
-          </p>
-        </div>
-
-        <section className="mx-auto mt-16 max-w-7xl rounded-2xl border border-white/10 bg-white/5 p-6 text-left backdrop-blur-sm md:p-8">
-          <h2 className="mb-4 text-2xl font-bold text-white">
-            ¿Qué podés resolver desde esta página de contacto?
-          </h2>
-          <ul className="list-disc pl-10">
-            <li className="mb-4 text-sm leading-relaxed text-gray-300 md:text-base">
-              Esta sección está pensada para ayudarte a resolver de forma rápida
-              cualquier consulta relacionada con nuestros servicios de internet
-              para hogar y empresas en Mendoza. Si todavía no sos cliente, podés
-              escribirnos para validar cobertura en tu zona, conocer qué plan se
-              adapta mejor a tu uso diario y entender cómo es el proceso de
-              instalación. Nuestro equipo comercial te guía paso a paso para que
-              tomes una decisión informada, con datos claros sobre velocidad,
-              estabilidad, equipamiento y tiempos estimados de activación.
-            </li>
-            <li className="mb-4 text-sm leading-relaxed text-gray-300 md:text-base">
-              Si ya sos cliente, también podés usar este canal para solicitar
-              soporte técnico, resolver dudas de facturación, consultar medios
-              de pago o gestionar cambios de titularidad y actualización de
-              datos. Priorizamos una atención humana, directa y sin derivaciones
-              innecesarias: cada área responde sobre su especialidad para darte
-              una solución concreta en el menor tiempo posible. Además, cuando
-              el caso lo requiere, hacemos seguimiento hasta confirmar que el
-              servicio quedó funcionando correctamente.
-            </li>
-            <li className="text-sm leading-relaxed text-gray-300 md:text-base">
-              Para acelerar la atención, te recomendamos incluir en tu mensaje
-              el domicilio de instalación, un número de contacto y una breve
-              descripción de tu consulta. Si se trata de una incidencia técnica,
-              sumar detalles como luces del equipo, horarios en los que ocurre
-              la falla o dispositivos afectados nos permite diagnosticar mejor
-              desde el primer contacto. Nuestro objetivo es simple: que tengas
-              una conexión estable, acompañamiento real y respuestas claras cada
-              vez que necesites comunicarte con DelRio Internet.
-            </li>
-          </ul>
         </section>
-      </div>
-    </main>
+        <section className="escribir">
+          <div className="wrap">
+            <ContactForm />
+            <div className="ofi">
+              <h2>Vení a la oficina</h2>
+              <p>{contactos.fisico.direccion}</p>
+              <dl>
+                <div>
+                  <dt>Lunes a viernes</dt>
+                  <dd>8:30 a 18:00</dd>
+                </div>
+                <div>
+                  <dt>Sábados</dt>
+                  <dd>9:00 a 13:00</dd>
+                </div>
+                <div>
+                  <dt>Teléfono fijo</dt>
+                  <dd>
+                    <a href={`tel:+54${contactos.fisico.telefono}`}>
+                      261 476 4700
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Correo</dt>
+                  <dd>
+                    <a href={`mailto:${contactos.emails.administracion}`}>
+                      {contactos.emails.administracion}
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+              <a
+                className="btn"
+                href={contactos.fisico.maps}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Cómo llegar
+              </a>
+            </div>
+          </div>
+        </section>
+        <Animaciones />
+      </main>
+    </div>
   );
 }

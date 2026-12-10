@@ -1,0 +1,72 @@
+"use client";
+
+import { useState } from "react";
+import { pesos, type Plan } from "@/lib/sitio";
+import { BotonWhatsApp } from "./BotonWhatsApp";
+
+const PREGUNTAS = [
+  {
+    q: "¿Cuántas personas viven en tu casa?",
+    r: ["1 o 2", "3 o 4", "5 o más"],
+  },
+  {
+    q: "¿Cómo es la casa?",
+    r: ["Departamento o casa chica", "Dos plantas", "Grande o con patio"],
+  },
+  { q: "¿Juegan en línea o trabajan desde casa?", r: ["No", "Sí"] },
+];
+const CASA = [
+  "Con el router incluido alcanza para toda la casa.",
+  "En dos plantas conviene sumar un punto de WiFi arriba. Lo cotizamos aparte.",
+  "Para cubrir todo conviene un tendido interno. Lo cotizamos aparte.",
+];
+
+export default function Elegir({ planes }: { planes: Plan[] }) {
+  const [r, setR] = useState([1, 0, 0]);
+  const plan = planes[Math.min(planes.length - 1, r[0] + r[2])];
+
+  return (
+    <section className="elegir" id="elegir">
+      <div className="w">
+        <div className="el-q">
+          <h2>¿Qué plan te recomendamos?</h2>
+          {PREGUNTAS.map(({ q, r: ops }, i) => (
+            <fieldset key={q}>
+              <legend>{q}</legend>
+              <div>
+                {ops.map((o, j) => (
+                  <label key={o}>
+                    <input
+                      type="radio"
+                      name={`p${i}`}
+                      checked={r[i] === j}
+                      onChange={() =>
+                        setR((v) => v.map((x, k) => (k === i ? j : x)))
+                      }
+                    />
+                    <span>{o}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+        </div>
+        <div className="el-r" aria-live="polite">
+          <p className="el-mb">
+            <b key={plan.megas}>{plan.megas}</b> megas
+          </p>
+          <p className="el-p">{pesos(plan.precio)} por mes</p>
+          <p>
+            Plan {plan.nombre}. {CASA[r[1]]}
+          </p>
+          <BotonWhatsApp
+            mensaje={`¡Hola! Quiero contratar el plan ${plan.nombre} de ${plan.megas} megas.`}
+            etiqueta="hogar_que_plan_te_conviene"
+          >
+            Pedir este plan
+          </BotonWhatsApp>
+        </div>
+      </div>
+    </section>
+  );
+}

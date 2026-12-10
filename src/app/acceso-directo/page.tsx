@@ -20,21 +20,21 @@ const AREAS = [
     nombre: contactos.administracion.nombre,
     numero: contactos.administracion.numero,
     whatsapp: contactos.administracion.whatsapp,
-    mensaje: "Hola! Quiero consultar por administración.",
+    mensaje: "¡Hola! Quiero consultar por administración.",
   },
   {
     key: "comercial",
     nombre: contactos.comercial.nombre,
     numero: contactos.comercial.numero,
     whatsapp: contactos.comercial.whatsapp,
-    mensaje: "Hola! Quiero consultar por planes y contratación.",
+    mensaje: "¡Hola! Quiero consultar por planes y contratación.",
   },
   {
     key: "soporte",
     nombre: contactos.soporte.nombre,
     numero: contactos.soporte.numero,
     whatsapp: contactos.soporte.whatsapp,
-    mensaje: "Hola! Necesito asistencia técnica.",
+    mensaje: "¡Hola! Necesito asistencia técnica.",
   },
 ] as const;
 

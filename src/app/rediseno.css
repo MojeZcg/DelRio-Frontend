@@ -1,0 +1,487 @@
+/* Ajustes del rediseño sobre diseno.css: entradas por CSS y piezas de React. */
+.v4 {
+  --f: var(--font-monserrat);
+  font-family: var(--f), system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.v4 a {
+  text-decoration-skip-ink: auto;
+}
+.v4 .wrap {
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+.v4 section:not(.escena) {
+  overflow-x: clip;
+}
+.v4 .sr-only {
+  position: absolute;
+}
+
+/* ---- portada: entra con CSS, sin esperar JavaScript ---- */
+.paisaje {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cz {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.escena .cz.dia,
+.escena .cz.sol {
+  visibility: hidden;
+  opacity: 0;
+}
+.quieto,
+.quieto *,
+.quieto::after {
+  animation-play-state: paused !important;
+}
+.estrellas .ti {
+  animation: titila 4s infinite;
+}
+@keyframes titila {
+  50% {
+    opacity: 0.15;
+  }
+}
+.t1 h1 {
+  animation: subir 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.cab h1,
+.hh h1 {
+  animation: subir 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes subir {
+  from {
+    transform: translateY(34px);
+  }
+}
+.t1 > p,
+.t1 .zona,
+.cab .wrap > :not(h1),
+.hh p,
+.hh .btn {
+  animation: aparecer 0.8s 0.35s both;
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+.sub svg {
+  animation: trazar 0.9s 1s cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+@keyframes trazar {
+  from {
+    clip-path: inset(-9px 100% -9px 0);
+  }
+  to {
+    clip-path: inset(-9px 0 -9px 0);
+  }
+}
+.cable {
+  stroke-dasharray: 1;
+  animation: tender 2.6s 0.5s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+@keyframes tender {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.luz {
+  fill: #ffc81f;
+  animation: prender 0.4s 2.9s both;
+}
+@keyframes prender {
+  0%,
+  30% {
+    fill: #26367a;
+  }
+  31%,
+  50% {
+    fill: #ffc81f;
+  }
+  51%,
+  70% {
+    fill: #26367a;
+  }
+  71%,
+  to {
+    fill: #ffc81f;
+  }
+}
+.rayo {
+  opacity: 0.22;
+  animation: aparecer 0.5s 3.1s both;
+}
+.pulso {
+  opacity: 1;
+}
+.cab .cz {
+  overflow: visible;
+}
+.cab .paisaje {
+  top: auto;
+  bottom: 0;
+}
+@media (min-width: 821px) {
+  .hh-f {
+    animation: entrar 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+@keyframes entrar {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+/* ---- selector de dos opciones ---- */
+.selector {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 8px;
+  background: #0c2a78;
+}
+.selector::before {
+  content: "";
+  position: absolute;
+  inset: 4px 50% 4px 4px;
+  border-radius: 6px;
+  background: #fff;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.selector.der::before {
+  transform: translateX(100%);
+}
+.selector button {
+  position: relative;
+  padding: 11px 16px;
+  font-weight: 600;
+  font-size: 14.5px;
+  color: #cfdcff;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.selector button[aria-pressed="true"] {
+  color: #0b1f5c;
+}
+.selector.corpo {
+  background: none;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 4px;
+}
+.selector.corpo::before {
+  border-radius: 2px;
+}
+.selector.corpo button {
+  color: #9096ad;
+}
+.selector.corpo button[aria-pressed="true"] {
+  color: #05060b;
+}
+.full .pk li.full {
+  animation: aparecer 0.4s both;
+}
+
+/* ---- armá tu plan ---- */
+.v4 .choice {
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  background: #fff;
+}
+.v4 .choice.on {
+  background: #f5f7ff;
+}
+.v4 .summary .btn {
+  width: 100%;
+  margin-top: 18px;
+}
+.v4 .summary .nota {
+  font-size: 12.5px;
+  color: rgb(255 255 255 / 0.65);
+  margin-top: 12px;
+}
+.v4 .builder .next {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* ---- opiniones ---- */
+.ops-s i {
+  transition: width 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ops:not(.visto) .ops-s i {
+  width: 0;
+}
+.ops-r i {
+  transition: left 0.15s linear;
+}
+
+/* ---- red interna ---- */
+.tendido {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.boca {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+.plano.vivo .boca:not(.on) {
+  transform: scale(0);
+}
+.plano:not(.vivo) .cuarto rect {
+  fill: #fff0b0;
+}
+
+/* ---- ayuda y contacto ---- */
+.v4 .prueba button {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.v4 .nada {
+  margin-top: 24px;
+}
+.v4 .aviso {
+  min-height: 1.6em;
+  margin-top: 14px;
+  font-weight: 600;
+}
+.v4 .frase span {
+  display: inline;
+}
+
+/* ---- empresas ---- */
+.corp.anima .rv {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1s var(--d, 0s),
+    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s);
+}
+.corp:not(.anima) .rv,
+.corp.anima .rv.in {
+  opacity: 1;
+  transform: none;
+}
+.corp:not(.anima) .ubars i {
+  height: 100%;
+}
+.corp {
+  font-family: var(--font-monserrat), system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.corp summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 26px 0;
+  font-size: 17px;
+  font-weight: 500;
+}
+.corp summary::-webkit-details-marker {
+  display: none;
+}
+.corp .faq-body {
+  height: auto;
+}
+.corp details[open] .pm {
+  background: #fff;
+}
+.corp details[open] .pm::before,
+.corp details[open] .pm::after {
+  background: #05060b;
+}
+.corp details[open] .pm::after {
+  transform: none;
+}
+.corp .track {
+  display: flex;
+  width: max-content;
+}
+/* El espacio va en cada logo: con gap, la cinta salta al volver a empezar. */
+.v4 .row-m .track,
+.corp .row-m .track {
+  gap: 0;
+}
+.row-m .lt {
+  margin-right: 22px;
+}
+.corp .row-m .lt {
+  margin-right: 10px;
+}
+
+@media (max-width: 820px) {
+  .v4 .row-m .lt {
+    margin-right: 14px;
+  }
+  .paisaje {
+    top: auto;
+    height: 50%;
+  }
+  .cab .paisaje {
+    height: 44%;
+  }
+  .selector button {
+    padding: 11px 12px;
+    font-size: 13.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v4 *,
+  .corp *,
+  .nb * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .v4 .escena {
+    height: auto;
+  }
+}
+
+/* ---- eventos: los puntos cubren la franja y quedan detrás del texto ---- */
+.v4 .eventos .wrap {
+  position: static;
+}
+.v4 .eventos canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.v4 .eventos .wrap > :not(canvas) {
+  position: relative;
+}
+.v4 summary {
+  list-style: none;
+}
+.v4 summary::-webkit-details-marker {
+  display: none;
+}
+.v4 .eventos .wrap > :not(canvas) {
+  z-index: 2;
+}
+.v4 main .builder .in {
+  max-width: 1140px;
+}
+@media (max-width: 820px) {
+  .v4 main .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
+}
+
+.corp .tier-medida {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: 34px;
+  border-top: 1px solid var(--hair);
+  background: var(--surf);
+}
+.corp .tier-medida h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.corp .tier-medida p {
+  max-width: 60ch;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--sub);
+}
+.corp .tier-medida .c-btn {
+  flex: none;
+  justify-content: center;
+}
+@media (max-width: 900px) {
+  .corp .tier-medida {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 30px 24px;
+  }
+  .corp .tier-medida .c-btn {
+    padding-inline: 12px;
+  }
+}
+
+/* ---- opiniones traídas de Google ---- */
+.v4 main .ops .ops-t {
+  font-size: 17px;
+  margin: 20px 0 14px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 8;
+  overflow: hidden;
+  white-space: pre-line;
+}
+.v4 main .ops-m {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1557e6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-bottom: 24px;
+  align-self: flex-start;
+}
+.v4 main .ops-l img {
+  flex: none;
+  border-radius: 50%;
+}
+.v4 main .ops .ops-l span,
+.v4 main .ops .ops-p span[translate] {
+  all: unset;
+}
+.v4 main .ops-a {
+  font-size: 13px;
+  color: #56607d;
+  margin-top: 14px;
+}
+.v4 main .ops-v {
+  margin: 22px 0 28px;
+}
+.v4 main .ops-sin .ops-g {
+  grid-template-columns: minmax(0, 460px);
+  justify-content: center;
+  padding-inline: 20px;
+}
+.v4 main .ops-l > li {
+  animation: aparecer 0.6s both;
+}
+@media (min-width: 821px) {
+  .v4 main #plans.otros {
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  }
+}
+.corp .uptime-n {
+  font-size: 12.5px;
+  color: var(--sub);
+  margin-top: 16px;
+}

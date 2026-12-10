@@ -1,5 +1,9 @@
+@layer theme, base, diseno, components, utilities;
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./diseno.css" layer(diseno);
+@import "./rediseno.css" layer(diseno);
+@import "./chrome.css" layer(diseno);
 
 @custom-variant dark (&:is(.dark *));
 

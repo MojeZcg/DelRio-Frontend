@@ -15,13 +15,13 @@ const getMonserrat = Montserrat({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://delriointernet.com.ar"),
-  title: "Del Río Internet",
+  title: "DelRio Internet",
   description:
-    "Del Río Internet es un proveedor de servicios de Internet en Mendoza, Argentina. Ofrecemos soluciones de conectividad de alta calidad para hogares y empresas, con Internet rápido, confiable y asequible, respaldado por soporte técnico local y un fuerte compromiso con la satisfacción del cliente.",
+    "DelRio Internet es un proveedor de internet de Mendoza, Argentina. Conectamos hogares y empresas con internet rápido y confiable, precios accesibles y soporte técnico local.",
   keywords: [
     "Internet",
     "Internet Mendoza",
-    "Del Río Internet",
+    "DelRio Internet",
     "ISP Mendoza",
     "internet Mendoza",
     "fibra óptica Mendoza",
@@ -35,27 +35,22 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  icons: {
-    icon: [{ url: "/logoTransparentWhite.webp", type: "image/webp" }],
-    shortcut: [{ url: "/logoTransparentWhite.webp", type: "image/webp" }],
-    apple: [{ url: "/logoTransparentWhite.webp", type: "image/webp" }],
-  },
-  authors: [{ name: "Del Río Internet" }],
-  publisher: "Del Río Internet",
+  authors: [{ name: "DelRio Internet" }],
+  publisher: "DelRio Internet",
   openGraph: {
     type: "website",
     locale: "es_AR",
     title: "DelRio Internet | Internet por fibra óptica en Mendoza",
     description:
-      "Proveedor de Internet por fibra óptica e inalámbrico en Mendoza. Conexión rápida, estable y con soporte local.",
+      "Internet por fibra óptica e inalámbrico en Mendoza. Conexión rápida y estable, con soporte local.",
     url: "https://delriointernet.com.ar",
-    siteName: "Del Río Internet",
+    siteName: "DelRio Internet",
     images: [
       {
         url: "/og.webp",
         width: 1536,
         height: 1024,
-        alt: "Del Río Internet",
+        alt: "DelRio Internet",
       },
     ],
   },
@@ -73,7 +68,7 @@ export default function RootLayout({
         {children}
         <Footer />
 
-        <Adicionales />
+        {!process.env.NEXT_PUBLIC_VISTA_PREVIA && <Adicionales />}
       </body>
     </html>
   );

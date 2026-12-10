@@ -1,117 +1,66 @@
-// Updated ContactForm with WhatsApp personalized message
-
 "use client";
 
-import { useState } from "react";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
+import { useState, type FormEvent } from "react";
 import { trackContactClick } from "@/components/analytics/TrackedContactLink";
+import { whatsapp } from "@/lib/sitio";
 
+/** Arma el mensaje y abre WhatsApp con el área comercial. */
 export default function ContactForm() {
-  const [nombre, setNombre] = useState("");
-  const [email, setEmail] = useState("");
-  const [mensaje, setMensaje] = useState("");
   const [estado, setEstado] = useState("");
-  const [loading, setLoading] = useState(false);
 
-  function generarMensajeWhatsApp() {
-    const texto = `Hola! Soy ${nombre}.%0A%0AEmail: ${email}%0A%0AMensaje:%0A${mensaje}`;
-    return `https://wa.me/542615861188?text=${texto}`;
-  }
-
-  function handleSubmit(e: React.FormEvent) {
-    setLoading(true);
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-
-    setEstado("Redirigiendo a WhatsApp...");
-
+    const d = new FormData(e.currentTarget);
+    setEstado("Abrimos WhatsApp con tu mensaje listo para enviar.");
     trackContactClick({
       contactType: "whatsapp",
       contactArea: "comercial",
       contactLabel: "contacto_formulario",
     });
-
-    const link = generarMensajeWhatsApp();
-    window.open(link, "_blank");
-
-    setLoading(false);
+    window.open(
+      whatsapp(
+        `¡Hola! Soy ${d.get("nombre")}.\n\nEmail: ${d.get("email")}\n\nMensaje:\n${d.get("mensaje")}`,
+      ),
+      "_blank",
+      "noopener",
+    );
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="mx-auto flex w-full max-w-3xl flex-col gap-3 text-left"
-    >
-      <div>
-        <Label
-          htmlFor="nombre"
-          className="mb-1 block text-sm font-medium text-gray-200"
-        >
-          Nombre
-        </Label>
-        <Input
+    <form className="form-card" onSubmit={handleSubmit}>
+      <h2>Dejanos tu mensaje</h2>
+      <p>Completá el formulario para una atención más personalizada.</p>
+      <div className="fld">
+        <input
           id="nombre"
           name="nombre"
-          type="text"
+          autoComplete="name"
+          placeholder=" "
           required
-          placeholder="Tu nombre completo"
-          className="bg-white/10 text-gray-100 placeholder:text-gray-400"
-          value={nombre}
-          onChange={(e) => setNombre(e.target.value)}
         />
+        <label htmlFor="nombre">Nombre</label>
       </div>
-
-      <div>
-        <Label
-          htmlFor="email"
-          className="mb-1 block text-sm font-medium text-gray-200"
-        >
-          Correo electrónico
-        </Label>
-        <Input
+      <div className="fld">
+        <input
           id="email"
           name="email"
           type="email"
+          autoComplete="email"
+          placeholder=" "
           required
-          placeholder="nombre@correo.com"
-          className="bg-white/10 text-gray-100 placeholder:text-gray-400"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
         />
+        <label htmlFor="email">Correo electrónico</label>
       </div>
-
-      <div>
-        <Label
-          htmlFor="mensaje"
-          className="mb-1 block text-sm font-medium text-gray-200"
-        >
-          Mensaje
-        </Label>
-        <Textarea
-          id="mensaje"
-          name="mensaje"
-          required
-          placeholder="Contanos cómo podemos ayudarte..."
-          className="min-h-42 bg-white/10 text-gray-100 placeholder:text-gray-400"
-          rows={12}
-          value={mensaje}
-          onChange={(e) => setMensaje(e.target.value)}
-        />
+      <div className="fld">
+        <textarea id="mensaje" name="mensaje" placeholder=" " required />
+        <label htmlFor="mensaje">Contanos cómo podemos ayudarte</label>
       </div>
-
-      <Button
-        type="submit"
-        disabled={loading}
-        className="mt-2 h-12 w-full bg-linear-to-r from-(--delrio-light) via-(--delrio-medium) to-(--delrio-dark) text-base font-semibold text-white shadow-md ring shadow-white/20 transition-all duration-300 hover:opacity-70 disabled:opacity-50"
-      >
-        {loading ? "Enviando..." : "Enviar mensaje"}
-      </Button>
-
-      {estado && (
-        <p className="mt-2 text-center text-sm text-gray-300">{estado}</p>
-      )}
+      <button className="btn" type="submit">
+        Enviar por WhatsApp
+      </button>
+      <p className="aviso" role="status">
+        {estado}
+      </p>
     </form>
   );
 }
