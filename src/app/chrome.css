@@ -31,7 +31,7 @@
   height: 4px;
   transform: scaleX(0);
   transform-origin: left;
-  background: linear-gradient(90deg, #1661ec, #38d0ff);
+  background: #fff;
 }
 .nb-in {
   max-width: 1280px;
