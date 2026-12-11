@@ -679,3 +679,15 @@
   font-size: 17px;
   color: var(--k);
 }
+
+/* ---- enlaces dentro de los artículos de ayuda ---- */
+.v4 main .art4 .enlace {
+  color: #1251c9;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.v4 main .art4 .enlace:hover {
+  text-decoration-thickness: 2px;
+}

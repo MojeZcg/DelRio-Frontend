@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { BotonWhatsApp } from "./BotonWhatsApp";
 import { contactos } from "@/lib/contacto";
+import { portalHref } from "@/lib/sitio";
 import { cn } from "@/lib/utils";
 
 const CATEGORIAS = {
@@ -37,12 +38,12 @@ const ARTICULOS: [Categoria, string, string][] = [
   [
     "conexion",
     "Cómo medir tu velocidad real",
-    "Conectá una computadora al router con un cable de red, cerrá los demás programas y entrá a speedtest.net o fast.com. Por WiFi el resultado suele ser menor, porque depende de la distancia y de las paredes.",
+    "Conectá una computadora al router con un cable de red, cerrá los demás programas y entrá a Speedtest o Fast. Por WiFi el resultado suele ser menor, porque depende de la distancia y de las paredes.",
   ],
   [
     "conexion",
     "Las luces de la ONU: qué significa cada una",
-    "PON fija: la fibra llega bien. LOS en rojo: no llega la señal; revisá que el cable de fibra esté bien enchufado y sin dobleces, y avisanos. LAN encendida: hay un equipo conectado por cable.",
+    "PON fija: la fibra llega bien. LOS en rojo: no llega la señal; revisá que el cable de fibra esté bien enchufado y sin dobleces, y escribile a soporte. LAN encendida: hay un equipo conectado por cable.",
   ],
   [
     "pagos",
@@ -60,6 +61,53 @@ const ARTICULOS: [Categoria, string, string][] = [
     "Entrá desde el botón Portal Clientes, arriba a la derecha. Si todavía no tenés tu usuario y tu clave, o no te acordás, pedíselos a Administración.",
   ],
 ];
+
+const ENLACES: Record<string, string> = {
+  "Portal de Clientes": portalHref,
+  "Portal Clientes": portalHref,
+  Speedtest: "https://www.speedtest.net/es",
+  Fast: "https://fast.com/es/",
+};
+const AREAS = {
+  soporte: contactos.soporte.whatsapp,
+  Administración: contactos.administracion.whatsapp,
+} as const;
+const MENCIONES = new RegExp(
+  `(${[...Object.keys(ENLACES), ...Object.keys(AREAS)].join("|")})`,
+);
+
+/** El texto del artículo con sus menciones convertidas en enlaces. */
+function conEnlaces(texto: string, titulo: string) {
+  return texto.split(MENCIONES).map((parte, i) => {
+    if (parte in AREAS) {
+      const area = plano(parte);
+      return (
+        <BotonWhatsApp
+          key={i}
+          className="enlace"
+          href={`${AREAS[parte as keyof typeof AREAS]}?text=${encodeURIComponent(`¡Hola! Necesito ayuda con: ${titulo}`)}`}
+          area={area}
+          etiqueta={`ayuda_articulo_${area}`}
+        >
+          {parte}
+        </BotonWhatsApp>
+      );
+    }
+    if (parte in ENLACES)
+      return (
+        <a
+          key={i}
+          className="enlace"
+          href={ENLACES[parte]}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {parte}
+        </a>
+      );
+    return parte;
+  });
+}
 
 const plano = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -140,7 +188,7 @@ export default function Ayuda({ paisaje }: { paisaje: ReactNode }) {
                   {titulo}
                   <small>{CATEGORIAS[c]}</small>
                 </summary>
-                <p>{d}</p>
+                <p>{conEnlaces(d, titulo)}</p>
               </details>
             ))}
           </div>
