@@ -964,7 +964,8 @@
   :where(.corp) .c-hero {
     position: relative;
     padding: 190px 0 0;
-    overflow: hidden;
+    overflow-x: clip;
+    z-index: 2;
   }
   :where(.corp) .c-hero::before {
     content: "";
@@ -1295,6 +1296,64 @@
   }
   .corp .ubars i.warn {
     background: #d8a64a;
+  }
+  /* el globo se ubica según el texto que aclara, así no se sale de pantalla */
+  .corp :is(.kpis div, .top) > span:has(> .aclara) {
+    position: relative;
+  }
+  .corp .aclara {
+    display: inline-block;
+  }
+  .corp .aclara button {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: none;
+    color: inherit;
+    cursor: help;
+    vertical-align: middle;
+  }
+  /* zona táctil más grande que el círculo */
+  .corp .aclara button::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+  }
+  .corp .aclara [role="tooltip"] {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 230px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    background: #eceef5;
+    color: #0b0d16;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition:
+      opacity 0.18s,
+      transform 0.18s,
+      visibility 0.18s;
+  }
+  .corp .aclara:hover [role="tooltip"],
+  .corp .aclara:focus-within [role="tooltip"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
   }
   .corp .umeta {
     height: 10px;

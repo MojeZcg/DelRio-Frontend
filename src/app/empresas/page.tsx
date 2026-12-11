@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Aclaracion from "@/components/sitio/Aclaracion";
 import { BotonWhatsApp } from "@/components/sitio/BotonWhatsApp";
 import Disponibilidad, {
   DisponibilidadObjetivo,
@@ -67,7 +68,10 @@ export default async function EmpresasPage() {
                 <span data-count="99">99</span>,7%
               </b>
               <span>
-                disponibilidad objetivo <small>*</small>
+                disponibilidad del servicio{" "}
+                <Aclaracion id="aclara-kpi">
+                  Depende de lo negociado y contratado por cada empresa.
+                </Aclaracion>
               </span>
             </div>
             <div>

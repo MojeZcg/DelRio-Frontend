@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { duracion, type Disponibilidad as Datos } from "@/lib/estado";
+import Aclaracion from "./Aclaracion";
 
 const fecha = (d: string) => d.split("-").reverse().join("/");
 
@@ -53,7 +54,12 @@ export function DisponibilidadObjetivo() {
   return (
     <div className="uptime rv" style={{ "--d": ".2s" } as CSSProperties}>
       <div className="top">
-        <span>Disponibilidad objetivo</span>
+        <span>
+          Disponibilidad del servicio{" "}
+          <Aclaracion id="aclara-sla">
+            Depende de lo negociado y contratado por cada empresa.
+          </Aclaracion>
+        </span>
         <b>99,7%</b>
       </div>
       <div className="umeta">
@@ -67,10 +73,6 @@ export function DisponibilidadObjetivo() {
         <span>Monitoreo</span>
         <b>Todos los días, las 24 horas</b>
       </div>
-      <p className="uptime-n">
-        Es el nivel que buscamos para cada conexión. El valor comprometido se
-        define en el contrato.
-      </p>
     </div>
   );
 }
