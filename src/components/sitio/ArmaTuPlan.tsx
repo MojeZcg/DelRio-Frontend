@@ -29,11 +29,6 @@ const EXTRAS = [
     d: "Para cámaras, servidores o acceso remoto",
     resumen: "Beneficios Full, IP fija",
   },
-  {
-    t: "Router WiFi 6",
-    d: "Más dispositivos, menos interferencia",
-    resumen: "Beneficios Full, WiFi 6",
-  },
 ];
 const PASOS = ["Velocidad", "WiFi en casa", "Extras"];
 const PREGUNTAS = [

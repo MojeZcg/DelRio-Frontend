@@ -82,8 +82,8 @@ export default function Planes({ planes }: { planes: Plan[] }) {
                   <li>Series, películas, deportes y TV</li>
                   <li>WiFi 6*</li>
                   <li className="full">
-                    <b>Beneficios Full</b>: IP fija, WiFi 5/6* y soporte
-                    especializado, a cotizar
+                    <b>Beneficios Full</b>: IP fija y soporte especializado, a
+                    cotizar
                   </li>
                 </ul>
                 <BotonWhatsApp
