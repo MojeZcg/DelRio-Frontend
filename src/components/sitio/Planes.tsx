@@ -80,7 +80,7 @@ export default function Planes({ planes }: { planes: Plan[] }) {
                   <li>Instalación profesional</li>
                   <li>Soporte especializado</li>
                   <li>Series, películas, deportes y TV</li>
-                  <li>WiFi 2.4/5 GHz</li>
+                  <li>WiFi 6*</li>
                   <li className="full">
                     <b>Beneficios Full</b>: IP fija, WiFi 5/6* y soporte
                     especializado, a cotizar

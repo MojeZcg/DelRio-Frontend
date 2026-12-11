@@ -625,7 +625,7 @@ const PREGUNTAS = [
   ],
   [
     "¿La instalación está incluida?",
-    "Todos los planes incluyen instalación profesional y router WiFi de 2.4 y 5 GHz.",
+    "Todos los planes incluyen instalación profesional y router WiFi 6, sujeto a disponibilidad técnica.",
   ],
   [
     "¿Tiene televisión?",
