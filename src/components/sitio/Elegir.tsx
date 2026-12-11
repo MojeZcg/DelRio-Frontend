@@ -26,7 +26,7 @@ export default function Elegir({ planes }: { planes: Plan[] }) {
   const [r, setR] = useState([1, 0, 0, 0]);
   const plan = planes[Math.min(planes.length - 1, r[0] + r[2])];
   const full = r[3] === 1;
-  const nombre = `${plan.nombre}${full ? " con Beneficios Full" : ""}`;
+  const nombre = `${plan.nombre}${full ? " Full" : ""}`;
 
   return (
     <section className="elegir" id="elegir">
@@ -59,7 +59,7 @@ export default function Elegir({ planes }: { planes: Plan[] }) {
             <b key={plan.megas}>{plan.megas}</b> megas
           </p>
           <p className="el-p">
-            {pesos(plan.precio)} por mes{full && " + Full a cotizar"}
+            {full ? "Precio a cotizar" : `${pesos(plan.precio)} por mes`}
           </p>
           <p>
             Plan {nombre}. {full && "Incluye factura A. "}
