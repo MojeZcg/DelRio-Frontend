@@ -521,7 +521,7 @@ export default async function EmpresasPage() {
             </div>
             <div className="ln">
               <span>Oficina</span>
-              <b>Quintana 1180, Perdriel</b>
+              <b>Quintana 1281, Perdriel</b>
             </div>
             <BotonWhatsApp
               className="c-btn pri"

@@ -494,7 +494,7 @@ Este proyecto es propiedad de **DelRio Internet**. Todos los derechos reservados
 - 🌐 Sitio Web: [delriointernet.com.ar](https://delriointernet.com.ar)
 - 📞 Comercial: +54 261 5861188
 - 📧 Email: administracion@delriointernet.com.ar
-- 📍 Dirección: Quintana 1180, M5507 Perdriel, Mendoza
+- 📍 Dirección: Quintana 1281, M5507 Perdriel, Mendoza
 - ⏰ Horario: Lunes a Viernes 8:30-18:00 | Sábados 9:00-13:00
 
 ### Redes Sociales

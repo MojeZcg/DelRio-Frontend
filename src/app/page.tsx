@@ -69,7 +69,7 @@ export default async function Home() {
             itemScope
             itemType="https://schema.org/PostalAddress"
           >
-            <meta itemProp="streetAddress" content="Quintana 1180" />
+            <meta itemProp="streetAddress" content="Quintana 1281" />
             <meta itemProp="addressLocality" content="Perdriel" />
             <meta itemProp="addressRegion" content="Mendoza" />
             <meta itemProp="postalCode" content="M5507" />

@@ -31,7 +31,7 @@ export default function Zona() {
           id="direccion"
           name="direccion"
           autoComplete="street-address"
-          placeholder="Quintana 1180, Perdriel"
+          placeholder="Quintana 1281, Perdriel"
           required
         />
         <button className="btn">Comprobar disponibilidad</button>
