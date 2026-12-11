@@ -246,6 +246,42 @@
 .plano.vivo .boca:not(.on) {
   transform: scale(0);
 }
+/* Con el cable tendido, la señal lo recorre y cada boca titila al pasar. */
+.senal {
+  stroke-dasharray: 0.07 0.263333;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.plano.listo .senal {
+  opacity: 0.95;
+  animation: senal 1.8s linear infinite;
+}
+.plano.listo .boca {
+  animation: titilar 1.8s infinite;
+}
+@keyframes senal {
+  from {
+    stroke-dashoffset: 0.333333;
+  }
+}
+@keyframes titilar {
+  0%,
+  100% {
+    fill: #35b6ff;
+    transform: scale(1.3);
+  }
+  45%,
+  90% {
+    fill: #0b1f5c;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plano .senal,
+  .plano .boca {
+    animation: none;
+  }
+}
 .plano:not(.vivo) .cuarto rect {
   fill: #fff0b0;
 }

@@ -127,6 +127,11 @@ const BOCAS = [
   [115, 130],
 ];
 
+/** Cuándo pasa la señal por cada boca: un destello cada tercio del cable y cada 1,8 s. */
+const PASOS_SENAL = [0.21, 0.385, 0.52, 0.695, 0.86, 0.985].map(
+  (m) => (((m * 3) % 1) - 1) * 1.8,
+);
+
 export function RedInterna() {
   return (
     <section className="interna" id="red-interna">
@@ -188,8 +193,24 @@ export function RedInterna() {
             strokeWidth="7"
             strokeLinejoin="round"
           />
-          {BOCAS.map(([x, y]) => (
-            <circle className="boca" key={`${x}${y}`} cx={x} cy={y} r="11" />
+          <path
+            className="senal"
+            pathLength="1"
+            d="M0 410H60V310H500V130H115"
+            fill="none"
+            stroke="#fff"
+            strokeWidth="4"
+            strokeLinejoin="round"
+          />
+          {BOCAS.map(([x, y], i) => (
+            <circle
+              className="boca"
+              key={`${x}${y}`}
+              cx={x}
+              cy={y}
+              r="11"
+              style={{ animationDelay: `${PASOS_SENAL[i]}s` }}
+            />
           ))}
         </svg>
       </div>

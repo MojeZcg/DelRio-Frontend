@@ -217,6 +217,7 @@ export default function Animaciones() {
           const momentos = [0.21, 0.385, 0.52, 0.695, 0.86, 0.985];
           const pintar = (p: number) => {
             gsap.set(hilo, { strokeDashoffset: 1 - p });
+            $(".plano")!.classList.toggle("listo", p >= 0.985);
             momentos.forEach((m, i) => {
               cuartos[i].classList.toggle("on", p >= m);
               bocas[i].classList.toggle("on", p >= m);
@@ -318,7 +319,7 @@ export default function Animaciones() {
       { rootMargin: "100px" },
     );
     document
-      .querySelectorAll(".paisaje, .rows")
+      .querySelectorAll(".paisaje, .rows, .plano")
       .forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
