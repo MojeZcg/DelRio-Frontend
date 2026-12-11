@@ -226,8 +226,8 @@ export default function Animaciones() {
           pintar(0);
           ScrollTrigger.create({
             trigger: ".plano",
-            start: "top 72%",
-            end: "center 42%",
+            start: "top 88%",
+            end: "center 58%",
             scrub: true,
             onUpdate: (s) => pintar(s.progress),
           });
