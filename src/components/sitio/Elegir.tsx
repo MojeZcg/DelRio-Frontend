@@ -60,10 +60,10 @@ export default function Elegir({ planes }: { planes: Plan[] }) {
             Plan {plan.nombre}. {CASA[r[1]]}
           </p>
           <BotonWhatsApp
-            mensaje={`¡Hola! Quiero contratar el plan ${plan.nombre} de ${plan.megas} megas.`}
+            mensaje={`¡Hola! Quiero comprobar si el plan ${plan.nombre} de ${plan.megas} megas está disponible en mi zona.`}
             etiqueta="hogar_que_plan_te_conviene"
           >
-            Pedir este plan
+            Comprobar disponibilidad
           </BotonWhatsApp>
         </div>
       </div>
