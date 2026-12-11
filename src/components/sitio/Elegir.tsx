@@ -18,7 +18,7 @@ const PREGUNTAS = [
 const CASA = [
   "Con el router incluido alcanza para toda la casa.",
   "En dos plantas conviene sumar un punto de WiFi arriba. Lo cotizamos aparte.",
-  "Para cubrir todo conviene un tendido interno. Lo cotizamos aparte.",
+  "Para cubrir todo conviene un trazado de red interna. Lo cotizamos aparte.",
 ];
 
 export default function Elegir({ planes }: { planes: Plan[] }) {

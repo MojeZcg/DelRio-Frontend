@@ -633,7 +633,7 @@ const PREGUNTAS = [
   ],
   [
     "¿Y si el WiFi no llega a toda la casa?",
-    "Hacemos el tendido interno y sumamos puntos de acceso. Se cotiza según la casa.",
+    "Hacemos el trazado de red interna y sumamos puntos de acceso. Se cotiza según la casa.",
   ],
 ];
 
