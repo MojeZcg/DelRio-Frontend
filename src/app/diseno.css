@@ -1561,7 +1561,7 @@
       transparent 62%
     ),
     linear-gradient(135deg, transparent 70%, #00e5e033 70%), var(--k);
-  padding: 38px 30px 100px;
+  padding: 46px 30px 92px;
 }
 :where(.v4) .pk h3 {
   font-size: 21px;
@@ -1569,7 +1569,7 @@
 :where(.v4) .pk em {
   position: absolute;
   right: 0;
-  top: 38px;
+  top: 0;
   background: #ffd21f;
   color: #0a1433;
   font-style: normal;
@@ -1637,12 +1637,6 @@
   padding-left: 28px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231661ec' stroke-width='3'%3E%3Cpath d='M4 13l5 5L20 6'/%3E%3C/svg%3E")
     0 4px/18px no-repeat;
-}
-:where(.v4) .pk .full {
-  display: none;
-}
-:where(.v4) .full .pk .full {
-  display: block;
 }
 .v4 .pk .btn {
   width: 100%;

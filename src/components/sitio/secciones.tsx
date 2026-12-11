@@ -581,7 +581,6 @@ export function TablaPlanes({ planes }: { planes: Plan[] }) {
               {planes.every((p) => p.para) &&
                 fila("Pensado para", (i) => planes[i].para)}
               {fila("Router y televisión", () => "Incluidos")}
-              {fila("Instalación", () => "Incluida")}
               {fila("", (i) => (
                 <BotonWhatsApp
                   mensaje={`¡Hola! Quiero contratar el plan ${planes[i].nombre} de ${planes[i].megas} megas.`}

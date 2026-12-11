@@ -23,28 +23,25 @@ export default function Planes({ planes }: { planes: Plan[] }) {
           <div
             className={cn("selector", full && "der")}
             role="group"
-            aria-label="Qué incluye"
+            aria-label="Tipo de plan"
           >
             <button
               type="button"
               aria-pressed={!full}
               onClick={() => setFull(false)}
             >
-              Solo el plan
+              Planes
             </button>
             <button
               type="button"
               aria-pressed={full}
               onClick={() => setFull(true)}
             >
-              Con Beneficios Full
+              Planes Full
             </button>
           </div>
         </div>
-        <ul
-          id="plans"
-          className={cn(full && "full", planes.length !== 3 && "otros")}
-        >
+        <ul id="plans" className={cn(planes.length !== 3 && "otros")}>
           {planes.map((p) => (
             <li
               key={p.nombre}
@@ -57,7 +54,10 @@ export default function Planes({ planes }: { planes: Plan[] }) {
               }
             >
               <div className="pk-t">
-                <h3>Plan {p.nombre}</h3>
+                <h3>
+                  Plan {p.nombre}
+                  {full && " Full"}
+                </h3>
                 {p.recomendado && <em>Recomendado</em>}
                 <p className="pk-mb">
                   <b>{p.megas}</b> Mbps
@@ -69,9 +69,15 @@ export default function Planes({ planes }: { planes: Plan[] }) {
               </div>
               <div className="pk-b">
                 <p className="pk-p">
-                  <b>{pesos(p.precio)}</b> por mes
+                  {full ? (
+                    <b>A cotizar</b>
+                  ) : (
+                    <>
+                      <b>{pesos(p.precio)}</b> por mes
+                    </>
+                  )}
                 </p>
-                {p.sinImpuestos !== null && (
+                {!full && p.sinImpuestos !== null && (
                   <small>
                     Sin impuestos nacionales: {pesos(p.sinImpuestos)}
                   </small>
@@ -81,16 +87,22 @@ export default function Planes({ planes }: { planes: Plan[] }) {
                   <li>Soporte especializado</li>
                   <li>Series, películas, deportes y TV</li>
                   <li>WiFi 6*</li>
-                  <li className="full">
-                    <b>Beneficios Full</b>: IP fija y soporte especializado, a
-                    cotizar
-                  </li>
+                  {full && (
+                    <>
+                      <li>
+                        <b>IP fija*</b>
+                      </li>
+                      <li>
+                        <b>Factura A</b>
+                      </li>
+                    </>
+                  )}
                 </ul>
                 <BotonWhatsApp
-                  mensaje={`¡Hola! Quiero saber más sobre el Plan ${p.nombre}${full ? " con Beneficios Full" : ""}`}
+                  mensaje={`¡Hola! Quiero saber más sobre el Plan ${p.nombre}${full ? " Full" : ""}`}
                   etiqueta={`pricing_hogar_plan_${p.nombre.toLowerCase()}`}
                 >
-                  Contratá ahora
+                  {full ? "Pedir cotización" : "Contratá ahora"}
                 </BotonWhatsApp>
               </div>
             </li>

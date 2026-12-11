@@ -169,9 +169,9 @@
 }
 .selector button {
   position: relative;
-  padding: 11px 16px;
-  font-weight: 600;
-  font-size: 14.5px;
+  padding: 13px 26px;
+  font-weight: 700;
+  font-size: 16px;
   color: #cfdcff;
   white-space: nowrap;
   cursor: pointer;
@@ -189,13 +189,13 @@
   border-radius: 2px;
 }
 .selector.corpo button {
+  padding: 11px 16px;
+  font-weight: 600;
+  font-size: 14.5px;
   color: #9096ad;
 }
 .selector.corpo button[aria-pressed="true"] {
   color: #05060b;
-}
-.full .pk li.full {
-  animation: aparecer 0.4s both;
 }
 
 /* ---- armá tu plan ---- */
