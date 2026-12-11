@@ -14,6 +14,7 @@ const PREGUNTAS = [
     r: ["Departamento o casa chica", "Dos plantas", "Grande o con patio"],
   },
   { q: "¿Juegan en línea o trabajan desde casa?", r: ["No", "Sí"] },
+  { q: "¿Necesitás factura A?", r: ["No", "Sí"] },
 ];
 const CASA = [
   "Con el router incluido alcanza para toda la casa.",
@@ -22,8 +23,10 @@ const CASA = [
 ];
 
 export default function Elegir({ planes }: { planes: Plan[] }) {
-  const [r, setR] = useState([1, 0, 0]);
+  const [r, setR] = useState([1, 0, 0, 0]);
   const plan = planes[Math.min(planes.length - 1, r[0] + r[2])];
+  const full = r[3] === 1;
+  const nombre = `${plan.nombre}${full ? " con Beneficios Full" : ""}`;
 
   return (
     <section className="elegir" id="elegir">
@@ -55,12 +58,15 @@ export default function Elegir({ planes }: { planes: Plan[] }) {
           <p className="el-mb">
             <b key={plan.megas}>{plan.megas}</b> megas
           </p>
-          <p className="el-p">{pesos(plan.precio)} por mes</p>
+          <p className="el-p">
+            {pesos(plan.precio)} por mes{full && " + Full a cotizar"}
+          </p>
           <p>
-            Plan {plan.nombre}. {CASA[r[1]]}
+            Plan {nombre}. {full && "Incluye factura A. "}
+            {CASA[r[1]]}
           </p>
           <BotonWhatsApp
-            mensaje={`¡Hola! Quiero comprobar si el plan ${plan.nombre} de ${plan.megas} megas está disponible en mi zona.`}
+            mensaje={`¡Hola! Quiero comprobar si el plan ${nombre} de ${plan.megas} megas está disponible en mi zona.${full ? " Necesito factura A." : ""}`}
             etiqueta="hogar_que_plan_te_conviene"
           >
             Comprobar disponibilidad
