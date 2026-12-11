@@ -51,9 +51,9 @@ export const metadata: Metadata = {
     siteName: "DelRio Internet",
     images: [
       {
-        url: "/og.webp",
-        width: 1536,
-        height: 1024,
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
         alt: "DelRio Internet",
       },
     ],

@@ -56,7 +56,12 @@ export async function metadatos(
       url: ruta(lang, camino),
       siteName: "DelRio Internet",
       images: [
-        { url: "/og.webp", width: 1536, height: 1024, alt: "DelRio Internet" },
+        {
+          url: lang === "es" ? "/og.jpg" : `/og-${lang}.jpg`,
+          width: 1200,
+          height: 630,
+          alt: "DelRio Internet",
+        },
       ],
     },
   };
