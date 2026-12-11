@@ -667,3 +667,15 @@
     font-size: 64px;
   }
 }
+
+/* ---- beneficios full ---- */
+.v4 main .pk-full {
+  padding-top: 18px;
+  border-top: 1px solid #d3def6;
+  animation: aparecer 0.4s both;
+}
+.v4 main .pk-full h4 {
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--k);
+}

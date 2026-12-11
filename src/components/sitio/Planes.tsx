@@ -87,17 +87,17 @@ export default function Planes({ planes }: { planes: Plan[] }) {
                   <li>Soporte especializado</li>
                   <li>Series, películas, deportes y TV</li>
                   <li>WiFi 6*</li>
-                  {full && (
-                    <>
-                      <li>
-                        <b>IP fija*</b>
-                      </li>
-                      <li>
-                        <b>Factura A</b>
-                      </li>
-                    </>
-                  )}
                 </ul>
+                {full && (
+                  <div className="pk-full">
+                    <h4>Beneficios Full</h4>
+                    <ul>
+                      <li>IP fija*</li>
+                      <li>Factura A o B</li>
+                      <li>Soporte prioritario</li>
+                    </ul>
+                  </div>
+                )}
                 <BotonWhatsApp
                   mensaje={`¡Hola! Quiero saber más sobre el Plan ${p.nombre}${full ? " Full" : ""}`}
                   etiqueta={`pricing_hogar_plan_${p.nombre.toLowerCase()}`}
