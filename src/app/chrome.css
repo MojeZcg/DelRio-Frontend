@@ -31,14 +31,7 @@
   height: 4px;
   transform: scaleX(0);
   transform-origin: left;
-  background: linear-gradient(
-    90deg,
-    #13c08f,
-    #ffd200,
-    #1e9bff,
-    #ff3dbb,
-    #ff9a3c
-  );
+  background: linear-gradient(90deg, #1661ec, #38d0ff);
 }
 .nb-in {
   max-width: 1280px;
