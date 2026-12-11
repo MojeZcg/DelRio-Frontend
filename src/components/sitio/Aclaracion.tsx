@@ -11,7 +11,10 @@ export default function Aclaracion({
   return (
     <span className="aclara">
       <button type="button" aria-label="Más información" aria-describedby={id}>
-        i
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="7" />
+          <path d="M8 7.4v3.8M8 4.9v.1" />
+        </svg>
       </button>
       <span role="tooltip" id={id}>
         {children}

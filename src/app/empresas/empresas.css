@@ -1306,18 +1306,26 @@
   }
   .corp .aclara button {
     position: relative;
-    width: 18px;
-    height: 18px;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: 0;
-    text-transform: none;
+    width: 12px;
+    height: 12px;
+    margin-left: 2px;
     color: inherit;
+    opacity: 0.6;
     cursor: help;
-    vertical-align: middle;
+    vertical-align: -1px;
+    transition: opacity 0.18s;
+  }
+  .corp .aclara:is(:hover, :focus-within) button {
+    opacity: 1;
+  }
+  .corp .aclara svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linecap: round;
   }
   /* zona táctil más grande que el círculo */
   .corp .aclara button::after {
