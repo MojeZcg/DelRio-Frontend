@@ -17,7 +17,7 @@ const PREGUNTAS = [
 ];
 const CASA = [
   "Con el router incluido alcanza para toda la casa.",
-  "En dos plantas conviene sumar un punto de WiFi arriba. Lo cotizamos aparte.",
+  "Conviene sumar un punto WiFi a la segunda planta. Lo cotizamos aparte.",
   "Para cubrir todo conviene un trazado de red interna. Lo cotizamos aparte.",
 ];
 
