@@ -213,10 +213,11 @@ export default function Animaciones() {
         if ($(".plano")) {
           const cuartos = $$(".cuarto"),
             bocas = $$(".boca"),
-            hilo = $(".tendido");
+            hilo = document.querySelector<SVGPathElement>(".tendido")!;
           const momentos = [0.21, 0.385, 0.52, 0.695, 0.86, 0.985];
           const pintar = (p: number) => {
-            gsap.set(hilo, { strokeDashoffset: 1 - p });
+            // Directo: GSAP redondea los píxeles y acá el cable entero mide 1.
+            hilo.style.strokeDashoffset = `${1 - p}`;
             $(".plano")!.classList.toggle("listo", p >= 0.985);
             momentos.forEach((m, i) => {
               cuartos[i].classList.toggle("on", p >= m);
@@ -225,12 +226,17 @@ export default function Animaciones() {
           };
           $(".plano")!.classList.add("vivo");
           pintar(0);
-          ScrollTrigger.create({
-            trigger: ".plano",
-            start: "top 88%",
-            end: "center 58%",
-            scrub: true,
-            onUpdate: (s) => pintar(s.progress),
+          const avance = { p: 0 };
+          gsap.to(avance, {
+            p: 1,
+            ease: "none",
+            onUpdate: () => pintar(avance.p),
+            scrollTrigger: {
+              trigger: ".plano",
+              start: "top 88%",
+              end: "center 58%",
+              scrub: 0.5,
+            },
           });
         }
         // La frase se va leyendo.
