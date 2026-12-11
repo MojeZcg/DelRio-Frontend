@@ -47,6 +47,40 @@ const contentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.0.128"],
+  // Las páginas viven en app/[lang]. El español no lleva prefijo: "/ayuda" se
+  // resuelve como "/es/ayuda" sin que cambie la dirección.
+  async redirects() {
+    return [
+      { source: "/es", destination: "/", permanent: true },
+      { source: "/es/:path*", destination: "/:path*", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return [
+      // Vercel no traduce los pedidos de datos de "/": sin esto, volver al inicio
+      // desde otra página la recargaba entera.
+      ...(process.env.VERCEL
+        ? [
+            {
+              source: "/",
+              has: [{ type: "header" as const, key: "rsc", value: "1" }],
+              missing: [
+                {
+                  type: "header" as const,
+                  key: "next-router-segment-prefetch",
+                },
+              ],
+              destination: "/es.rsc",
+            },
+          ]
+        : []),
+      { source: "/", destination: "/es" },
+      {
+        source: "/:path((?!(?:es|en|de)(?:/|$)|api/|_next/|_vercel/).*)",
+        destination: "/es/:path",
+      },
+    ];
+  },
   async headers() {
     const headers = [...securityHeaders];
 

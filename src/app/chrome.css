@@ -12,6 +12,8 @@
 }
 .nb-solida::after {
   content: "";
+  /* Detrás de los menús desplegables. */
+  z-index: -1;
   position: absolute;
   inset: auto 0 0;
   height: 2px;
@@ -111,6 +113,62 @@
   background: #0b1f5c;
   color: #fff;
 }
+.nb-idioma {
+  position: relative;
+}
+.nb-idioma summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 8px;
+  font-weight: 700;
+  font-size: 14.5px;
+  list-style: none;
+  cursor: pointer;
+}
+.nb-idioma summary::-webkit-details-marker {
+  display: none;
+}
+.nb-idioma svg {
+  width: 18px;
+  height: 18px;
+}
+.nb-idioma div {
+  position: absolute;
+  right: 0;
+  top: 48px;
+  display: grid;
+  min-width: 150px;
+  padding: 6px;
+  border-radius: 8px;
+  background: #fff;
+  color: #0b1f5c;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.4);
+}
+.nb-idioma a {
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.nb-idioma a:hover,
+.nb-idioma a[aria-current] {
+  background: #dbe8ff;
+}
+.nb-caja nav {
+  display: grid;
+}
+.nb-idiomas {
+  display: flex;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #d8e1f5;
+}
+.nb-caja .nb-idiomas a {
+  padding: 12px 10px;
+  font-size: 14.5px;
+}
 .nb-menu {
   display: none;
   position: relative;
@@ -139,7 +197,7 @@
 .nb-menu[open] summary span:last-child {
   transform: translateY(-5.5px) rotate(-45deg);
 }
-.nb-menu nav {
+.nb-caja {
   position: absolute;
   right: 0;
   top: 54px;
@@ -151,12 +209,12 @@
   color: #0b1f5c;
   box-shadow: 0 18px 50px rgb(0 0 0 / 0.4);
 }
-.nb-menu nav a {
+.nb-caja a {
   padding: 14px 16px;
   border-radius: 6px;
   font-weight: 700;
 }
-.nb-menu nav a[aria-current] {
+.nb-caja a[aria-current] {
   background: #dbe8ff;
 }
 
@@ -314,7 +372,8 @@
   .nb-solida .nb-logo img {
     height: 48px;
   }
-  .nb-links {
+  .nb-links,
+  .nb-idioma {
     display: none;
   }
   .nb-portal {
@@ -370,10 +429,11 @@
     padding: 14px 20px;
     background: #fff;
     color: #0a1433;
-    font-size: 15px;
+    font-size: clamp(13px, 3.7vw, 15px);
     box-shadow: 0 -2px 16px rgb(0 0 0 / 0.18);
   }
   .barra > b {
+    white-space: nowrap;
     color: #1557e6;
   }
   .wa {

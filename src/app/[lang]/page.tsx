@@ -1,3 +1,4 @@
+import { fijarIdioma, metadatos, type ParamsIdioma } from "@/i18n/servidor";
 import Animaciones from "@/components/sitio/Animaciones";
 import ArmaTuPlan from "@/components/sitio/ArmaTuPlan";
 import BarraPlanes from "@/components/sitio/BarraPlanes";
@@ -15,34 +16,31 @@ import {
 import { contactos } from "@/lib/contacto";
 import { leerPlanes } from "@/lib/planes";
 
-export const metadata = {
-  title: "DelRio Internet | Internet por Fibra Óptica en Mendoza",
-  description:
+export const generateMetadata = ({ params }: ParamsIdioma) =>
+  metadatos(
+    params,
+    "/",
+    "DelRio Internet | Internet por Fibra Óptica en Mendoza",
     "Conectate al mundo sin límites con DelRio Internet. Planes simétricos de alta velocidad, soporte técnico e instalación profesional en Mendoza.",
-  alternates: {
-    canonical: "/",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
+    {
+      robots: { index: true, follow: true },
+      authors: [
+        { name: "DelRio Internet", url: "https://delriointernet.com.ar" },
+      ],
+      publisher: "DelRio Internet",
+      keywords: [
+        "internet en Perdriel",
+        "internet en Mendoza",
+        "proveedor de internet en Perdriel",
+        "proveedor de internet en Mendoza",
+        "internet fibra óptica Mendoza",
+        "internet de alta velocidad Mendoza",
+      ],
     },
-  },
-  authors: [{ name: "DelRio Internet", url: "https://delriointernet.com.ar" }],
-  publisher: "DelRio Internet",
-  keywords: [
-    "internet en Perdriel",
-    "internet en Mendoza",
-    "proveedor de internet en Perdriel",
-    "proveedor de internet en Mendoza",
-    "internet fibra óptica Mendoza",
-    "internet de alta velocidad Mendoza",
-  ],
-};
+  );
 
-export default async function Home() {
+export default async function Home({ params }: ParamsIdioma) {
+  await fijarIdioma(params);
   const planes = await leerPlanes();
 
   return (

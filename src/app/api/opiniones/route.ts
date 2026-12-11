@@ -31,12 +31,16 @@ export async function GET(req: NextRequest) {
   // Cada consulta cuenta para el cupo de Google: solo se atiende al sitio.
   if (req.headers.get("sec-fetch-site") !== "same-origin") return nada(403);
 
+  // Solo cambia el idioma de las fechas: cada opinión va como se escribió.
+  const pedido = req.nextUrl.searchParams.get("lang") ?? "";
+  const codigo = ["en", "de"].includes(pedido) ? pedido : "es-419";
+
   const clave = process.env.GOOGLE_PLACES_API_KEY;
   if (!clave) return nada(503);
 
   try {
     const r = await fetch(
-      `https://places.googleapis.com/v1/places/${placeId}?languageCode=es-419`,
+      `https://places.googleapis.com/v1/places/${placeId}?languageCode=${codigo}`,
       {
         headers: { "X-Goog-Api-Key": clave, "X-Goog-FieldMask": CAMPOS },
         cache: "no-store",

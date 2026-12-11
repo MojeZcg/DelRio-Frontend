@@ -1,11 +1,13 @@
 "use client";
 
+import { useIdioma } from "@/i18n/cliente";
 import { useState, type CSSProperties } from "react";
 import { pesos, type Plan } from "@/lib/sitio";
 import { cn } from "@/lib/utils";
 import { BotonWhatsApp } from "./BotonWhatsApp";
 
 export default function Planes({ planes }: { planes: Plan[] }) {
+  const { t, lang } = useIdioma();
   const maximo = Math.max(...planes.map((p) => p.megas));
   const [full, setFull] = useState(false);
 
@@ -14,30 +16,31 @@ export default function Planes({ planes }: { planes: Plan[] }) {
       <div className="wrap">
         <div className="pl-h">
           <div>
-            <h2>Internet para tu hogar</h2>
+            <h2>{t("Internet para tu hogar")}</h2>
             <p>
-              Fibra óptica en Mendoza para navegar, estudiar, trabajar y
-              disfrutar en casa.
+              {t(
+                "Fibra óptica en Mendoza para navegar, estudiar, trabajar y disfrutar en casa.",
+              )}
             </p>
           </div>
           <div
             className={cn("selector", full && "der")}
             role="group"
-            aria-label="Tipo de plan"
+            aria-label={t("Tipo de plan")}
           >
             <button
               type="button"
               aria-pressed={!full}
               onClick={() => setFull(false)}
             >
-              Planes
+              {t("Planes")}
             </button>
             <button
               type="button"
               aria-pressed={full}
               onClick={() => setFull(true)}
             >
-              Planes Full
+              {t("Planes Full")}
             </button>
           </div>
         </div>
@@ -55,10 +58,11 @@ export default function Planes({ planes }: { planes: Plan[] }) {
             >
               <div className="pk-t">
                 <h3>
-                  Plan {p.nombre}
-                  {full && " Full"}
+                  {t("Plan {nombre}", {
+                    nombre: `${p.nombre}${full ? " Full" : ""}`,
+                  })}
                 </h3>
-                {p.recomendado && <em>Recomendado</em>}
+                {p.recomendado && <em>{t("Recomendado")}</em>}
                 <p className="pk-mb">
                   <b>{p.megas}</b> Mbps
                 </p>
@@ -70,31 +74,32 @@ export default function Planes({ planes }: { planes: Plan[] }) {
               <div className="pk-b">
                 <p className="pk-p">
                   {full ? (
-                    <b>A cotizar</b>
+                    <b>{t("A cotizar")}</b>
                   ) : (
                     <>
-                      <b>{pesos(p.precio)}</b> por mes
+                      <b>{pesos(p.precio, lang)}</b> {t("por mes")}
                     </>
                   )}
                 </p>
                 {!full && p.sinImpuestos !== null && (
                   <small>
-                    Sin impuestos nacionales: {pesos(p.sinImpuestos)}
+                    {t("Sin impuestos nacionales:")}{" "}
+                    {pesos(p.sinImpuestos, lang)}
                   </small>
                 )}
                 <ul>
-                  <li>Instalación profesional</li>
-                  <li>Soporte especializado</li>
-                  <li>Series, películas, deportes y TV</li>
+                  <li>{t("Instalación profesional")}</li>
+                  <li>{t("Soporte especializado")}</li>
+                  <li>{t("Series, películas, deportes y TV")}</li>
                   <li>WiFi 6*</li>
                 </ul>
                 {full && (
                   <div className="pk-full">
-                    <h4>Beneficios Full</h4>
+                    <h4>{t("Beneficios Full")}</h4>
                     <ul>
-                      <li>IP fija*</li>
-                      <li>Factura A o B</li>
-                      <li>Soporte prioritario</li>
+                      <li>{t("IP fija*")}</li>
+                      <li>{t("Factura A o B")}</li>
+                      <li>{t("Soporte prioritario")}</li>
                     </ul>
                   </div>
                 )}
@@ -102,15 +107,16 @@ export default function Planes({ planes }: { planes: Plan[] }) {
                   mensaje={`¡Hola! Quiero saber más sobre el Plan ${p.nombre}${full ? " Full" : ""}`}
                   etiqueta={`pricing_hogar_plan_${p.nombre.toLowerCase()}`}
                 >
-                  {full ? "Pedir cotización" : "Contratá ahora"}
+                  {full ? t("Pedir cotización") : t("Contratá ahora")}
                 </BotonWhatsApp>
               </div>
             </li>
           ))}
         </ul>
         <p className="pl-n">
-          * Estos servicios están sujetos a disponibilidad técnica y condiciones
-          de red.
+          {t(
+            "* Estos servicios están sujetos a disponibilidad técnica y condiciones de red.",
+          )}
         </p>
       </div>
     </section>

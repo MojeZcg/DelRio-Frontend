@@ -1,3 +1,5 @@
+import { t } from "@/i18n/servidor";
+import type { Clave } from "@/i18n/textos";
 import { consultarCeleris } from "./estado";
 import { planesDeReserva, type Plan } from "./sitio";
 
@@ -38,7 +40,7 @@ const clave = (nombre: string) =>
  * precio. Los textos de venta son del sitio. Si Celeris no los publica o no
  * responde, quedan los de reserva, para que la página nunca salga sin planes.
  */
-export async function leerPlanes(): Promise<Plan[]> {
+async function publicados(): Promise<Plan[]> {
   const todos = await consultarCeleris<PlanCeleris[]>("planes", 300);
   const hogar = todos?.filter(
     (p) => p.tipo_cliente === "residencial" && p.moneda === "ARS",
@@ -60,4 +62,13 @@ export async function leerPlanes(): Promise<Plan[]> {
       recomendado: base?.recomendado,
     };
   });
+}
+
+/** Los planes con sus textos en el idioma de la página. */
+export async function leerPlanes(): Promise<Plan[]> {
+  return (await publicados()).map((p) => ({
+    ...p,
+    descripcion: t(p.descripcion as Clave),
+    para: p.para && t(p.para as Clave),
+  }));
 }

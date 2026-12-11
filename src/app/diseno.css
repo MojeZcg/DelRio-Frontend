@@ -347,7 +347,8 @@
   align-items: center;
 }
 :where(.v4) .summary .tot b {
-  font-size: 34px;
+  font-size: clamp(25px, 7.2vw, 34px);
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 @keyframes fadein {

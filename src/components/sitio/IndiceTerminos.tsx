@@ -1,5 +1,6 @@
 "use client";
 
+import { useIdioma } from "@/i18n/cliente";
 import { useEffect, useRef, useState } from "react";
 
 type Seccion = { id: string; titulo: string; rango: string };
@@ -10,6 +11,7 @@ export default function IndiceTerminos({
 }: {
   secciones: Seccion[];
 }) {
+  const { t } = useIdioma();
   const [activa, setActiva] = useState(secciones[0].id);
   const movil = useRef<HTMLDetailsElement>(null);
 
@@ -48,7 +50,7 @@ export default function IndiceTerminos({
 
   return (
     <>
-      <nav className="tc-indice" aria-label="Secciones">
+      <nav className="tc-indice" aria-label={t("Secciones")}>
         {lista}
       </nav>
       <details className="tc-movil" ref={movil}>

@@ -1,5 +1,7 @@
 "use client";
 
+import { LOCALES } from "@/i18n/idiomas";
+import { useIdioma } from "@/i18n/cliente";
 import { useEffect, useRef } from "react";
 import { COLORES } from "@/lib/sitio";
 
@@ -22,6 +24,7 @@ type Persona = { x: number; y: number; cuando: number; color: number };
  * dibuja solo los puntos nuevos en lugar de los diez mil.
  */
 export default function ContadorEventos() {
+  const { t, lang } = useIdioma();
   const lienzo = useRef<HTMLCanvasElement>(null);
   const numero = useRef<HTMLElement>(null);
 
@@ -122,7 +125,9 @@ export default function ContadorEventos() {
         const seguir = (t: number) => {
           const p = Math.min(1, (t - inicio) / DURACION);
           avance = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
-          num.textContent = Math.round(avance * TOTAL).toLocaleString("es-AR");
+          num.textContent = Math.round(avance * TOTAL).toLocaleString(
+            LOCALES[lang],
+          );
           dibujar();
           if (p < 1) cuadro = requestAnimationFrame(seguir);
         };
@@ -139,13 +144,14 @@ export default function ContadorEventos() {
       cerca.disconnect();
       ver.disconnect();
     };
-  }, []);
+  }, [lang]);
 
   return (
     <>
       <canvas ref={lienzo} aria-hidden="true" />
       <p className="ev-n">
-        Hasta <b ref={numero}>10.000</b> personas
+        {t("Hasta")} <b ref={numero}>{TOTAL.toLocaleString(LOCALES[lang])}</b>{" "}
+        {t("personas")}
       </p>
     </>
   );

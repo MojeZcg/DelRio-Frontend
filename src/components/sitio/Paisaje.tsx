@@ -1,3 +1,4 @@
+import { t } from "@/i18n/servidor";
 import type { ReactNode } from "react";
 import { COLORES } from "@/lib/sitio";
 
@@ -162,7 +163,9 @@ export default function Paisaje({
     <div
       className="paisaje"
       role="img"
-      aria-label="La cordillera y un tendido de fibra que llega hasta una casa"
+      aria-label={t(
+        "La cordillera y un tendido de fibra que llega hasta una casa",
+      )}
     >
       {momentos.includes("noche") && (
         <Capa clase="estrellas noche">

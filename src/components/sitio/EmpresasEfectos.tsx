@@ -15,7 +15,7 @@ export default function EmpresasEfectos() {
       const paso = (t: number) => {
         const p = Math.min(1, (t - inicio) / 1600);
         el.textContent = Math.round(fin * (1 - (1 - p) ** 3)).toLocaleString(
-          "es-AR",
+          document.documentElement.lang,
         );
         if (p < 1) requestAnimationFrame(paso);
       };

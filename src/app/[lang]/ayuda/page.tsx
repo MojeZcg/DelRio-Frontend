@@ -1,28 +1,38 @@
-import type { Metadata } from "next";
+import { fijarIdioma, metadatos, t, type ParamsIdioma } from "@/i18n/servidor";
 import Animaciones from "@/components/sitio/Animaciones";
 import Ayuda from "@/components/sitio/Ayuda";
 import { BotonWhatsApp } from "@/components/sitio/BotonWhatsApp";
 import Paisaje from "@/components/sitio/Paisaje";
 import { contactos } from "@/lib/contacto";
 
-export const metadata: Metadata = {
-  title: "DelRio Internet | Ayuda",
-  description:
+export const generateMetadata = ({ params }: ParamsIdioma) =>
+  metadatos(
+    params,
+    "/ayuda",
+    "DelRio Internet | Ayuda",
     "Ayuda para clientes de DelRio Internet: WiFi, router, velocidad, pagos y Portal de Clientes.",
-  alternates: { canonical: "/ayuda" },
-};
+    {
+      robots: { index: true, follow: true },
+      authors: [
+        { name: "DelRio Internet", url: "https://delriointernet.com.ar" },
+      ],
+      publisher: "DelRio Internet",
+    },
+  );
 
-export default function AyudaPage() {
+export default async function AyudaPage({ params }: ParamsIdioma) {
+  await fijarIdioma(params);
   return (
     <div className="v4 ayu">
       <main>
         <Ayuda paisaje={<Paisaje momentos={["dia"]} />} />
         <section className="humano">
           <div className="wrap">
-            <h2>¿No lo pudiste resolver?</h2>
+            <h2>{t("¿No lo pudiste resolver?")}</h2>
             <p>
-              Hablás con personas, no con bots. Soporte cercano cuando lo
-              necesitás.
+              {t(
+                "Hablás con personas, no con bots. Soporte cercano cuando lo necesitás.",
+              )}
             </p>
             <div>
               <BotonWhatsApp
@@ -30,7 +40,7 @@ export default function AyudaPage() {
                 area="soporte"
                 etiqueta="ayuda_soporte"
               >
-                Escribir a soporte
+                {t("Escribir a soporte")}
               </BotonWhatsApp>
               <a
                 className="link"

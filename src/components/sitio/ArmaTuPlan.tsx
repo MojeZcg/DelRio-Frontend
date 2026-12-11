@@ -1,16 +1,23 @@
 "use client";
 
+import { useIdioma } from "@/i18n/cliente";
 import { useState } from "react";
+import type { ClaveCliente } from "@/i18n/textos";
 import { pesos, type Plan } from "@/lib/sitio";
 import { cn } from "@/lib/utils";
 import { BotonWhatsApp } from "./BotonWhatsApp";
 
-const QUIENES = [
+const QUIENES: ClaveCliente[] = [
   "1 a 2 personas: redes, YouTube, clases",
   "3 a 4 personas: streaming en varias pantallas",
   "5 o más personas: gaming, home office, cámaras",
 ];
-const WIFI = [
+type Opcional = {
+  t: ClaveCliente;
+  d: ClaveCliente;
+  resumen: ClaveCliente | "";
+};
+const WIFI: Opcional[] = [
   { t: "Con el router alcanza", d: "Casa chica o departamento", resumen: "" },
   {
     t: "2 puntos de WiFi",
@@ -23,15 +30,15 @@ const WIFI = [
     resumen: "Red interna, trazado completo",
   },
 ];
-const EXTRAS = [
+const EXTRAS: Opcional[] = [
   {
     t: "IP fija",
     d: "Para cámaras, servidores o acceso remoto",
     resumen: "Beneficios Full, IP fija",
   },
 ];
-const PASOS = ["Velocidad", "WiFi en casa", "Extras"];
-const PREGUNTAS = [
+const PASOS: ClaveCliente[] = ["Velocidad", "WiFi en casa", "Extras"];
+const PREGUNTAS: ClaveCliente[] = [
   "¿Cuántos se conectan a la vez?",
   "¿Llega bien el WiFi a toda la casa?",
   "¿Querés sumar algo más?",
@@ -70,6 +77,7 @@ function Opcion({
 }
 
 export default function ArmaTuPlan({ planes }: { planes: Plan[] }) {
+  const { t, lang } = useIdioma();
   const [paso, setPaso] = useState(0);
   const [vel, setVel] = useState(Math.min(1, planes.length - 1));
   const [wifi, setWifi] = useState(0);
@@ -79,7 +87,7 @@ export default function ArmaTuPlan({ planes }: { planes: Plan[] }) {
   const aCotizar = [
     WIFI[wifi].resumen,
     ...EXTRAS.filter((_, i) => extras.includes(i)).map((e) => e.resumen),
-  ].filter(Boolean);
+  ].filter((x) => x !== "");
   const mensaje = `¡Hola! Armé mi plan en la web: Plan ${plan.nombre} de ${plan.megas} megas (${pesos(plan.precio)} por mes)${aCotizar.length ? `. A cotizar: ${aCotizar.join("; ")}` : ""}.`;
 
   return (
@@ -87,36 +95,39 @@ export default function ArmaTuPlan({ planes }: { planes: Plan[] }) {
       <div className="in">
         <div>
           <h2>
-            Armá tu plan
+            {t("Armá tu plan")}
             <br />
-            en 3 pasos
+            {t("en 3 pasos")}
           </h2>
           <p className="d">
-            Elegí la velocidad, sumá WiFi en toda la casa y los extras que
-            necesites. Te mostramos el precio antes de escribirnos.
+            {t(
+              "Elegí la velocidad, sumá WiFi en toda la casa y los extras que necesites. Te mostramos el precio antes de escribirnos.",
+            )}
           </p>
           <div className="summary" aria-live="polite">
             <div className="row">
               <span>
-                Plan {plan.nombre}, {plan.megas} Mb
+                {t("Plan {nombre}", { nombre: plan.nombre })}, {plan.megas} Mb
               </span>
-              <span>{pesos(plan.precio)}</span>
+              <span>{pesos(plan.precio, lang)}</span>
             </div>
             {aCotizar.map((a) => (
               <div className="row" key={a}>
-                <span>{a}</span>
-                <span>a cotizar</span>
+                <span>{t(a)}</span>
+                <span>{t("a cotizar")}</span>
               </div>
             ))}
             <div className="tot">
-              <span>Total mensual*</span>
-              <b>{pesos(plan.precio)}</b>
+              <span>{t("Total mensual*")}</span>
+              <b>{pesos(plan.precio, lang)}</b>
             </div>
             <BotonWhatsApp mensaje={mensaje} etiqueta="home_arma_tu_plan">
-              Enviar por WhatsApp
+              {t("Enviar por WhatsApp")}
             </BotonWhatsApp>
             <p className="nota">
-              * Los ítems “a cotizar” se suman al confirmar con un asesor.
+              {t(
+                "* Los ítems “a cotizar” se suman al confirmar con un asesor.",
+              )}
             </p>
           </div>
         </div>
@@ -135,12 +146,12 @@ export default function ArmaTuPlan({ planes }: { planes: Plan[] }) {
                 onClick={() => setPaso(i)}
               >
                 <i>{i + 1}</i>
-                {p}
+                {t(p)}
               </button>
             ))}
           </div>
           <div className="pane on" key={paso}>
-            <p className="q-lbl">{PREGUNTAS[paso]}</p>
+            <p className="q-lbl">{t(PREGUNTAS[paso])}</p>
             {paso === 0 &&
               planes.map((p, i) => (
                 <Opcion
@@ -148,9 +159,11 @@ export default function ArmaTuPlan({ planes }: { planes: Plan[] }) {
                   activa={vel === i}
                   titulo={`${p.megas} Mb`}
                   detalle={
-                    planes.length === 3 ? QUIENES[i] : `Plan ${p.nombre}`
+                    planes.length === 3
+                      ? t(QUIENES[i])
+                      : t("Plan {nombre}", { nombre: p.nombre })
                   }
-                  valor={pesos(p.precio)}
+                  valor={pesos(p.precio, lang)}
                   onClick={() => setVel(i)}
                 />
               ))}
@@ -159,9 +172,9 @@ export default function ArmaTuPlan({ planes }: { planes: Plan[] }) {
                 <Opcion
                   key={w.t}
                   activa={wifi === i}
-                  titulo={w.t}
-                  detalle={w.d}
-                  valor={i ? "A cotizar" : "Incluido"}
+                  titulo={t(w.t)}
+                  detalle={t(w.d)}
+                  valor={i ? t("A cotizar") : t("Incluido")}
                   onClick={() => setWifi(i)}
                 />
               ))}
@@ -170,9 +183,9 @@ export default function ArmaTuPlan({ planes }: { planes: Plan[] }) {
                 <Opcion
                   key={e.t}
                   activa={extras.includes(i)}
-                  titulo={e.t}
-                  detalle={e.d}
-                  valor="A cotizar"
+                  titulo={t(e.t)}
+                  detalle={t(e.d)}
+                  valor={t("A cotizar")}
                   onClick={() =>
                     setExtras((x) =>
                       x.includes(i) ? x.filter((y) => y !== i) : [...x, i],
@@ -187,7 +200,7 @@ export default function ArmaTuPlan({ planes }: { planes: Plan[] }) {
               className="btn next"
               onClick={() => setPaso(paso + 1)}
             >
-              Siguiente: {PASOS[paso + 1]}
+              {t("Siguiente:")} {t(PASOS[paso + 1])}
             </button>
           ) : (
             <BotonWhatsApp
@@ -195,7 +208,7 @@ export default function ArmaTuPlan({ planes }: { planes: Plan[] }) {
               etiqueta="home_arma_tu_plan_final"
               className="btn next"
             >
-              Listo, enviar por WhatsApp
+              {t("Listo, enviar por WhatsApp")}
             </BotonWhatsApp>
           )}
         </div>

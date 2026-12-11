@@ -1,30 +1,32 @@
+import type { Clave } from "@/i18n/textos";
+import { fijarIdioma, metadatos, t, type ParamsIdioma } from "@/i18n/servidor";
 import ContactForm from "@/components/contactpage/ContactForm";
 import Animaciones from "@/components/sitio/Animaciones";
 import { BotonWhatsApp } from "@/components/sitio/BotonWhatsApp";
 import { Cabecera } from "@/components/sitio/secciones";
 import { contactos } from "@/lib/contacto";
 
-export const metadata = {
-  title: "DelRio Internet | Contacto",
-  description:
+export const generateMetadata = ({ params }: ParamsIdioma) =>
+  metadatos(
+    params,
+    "/contacto",
+    "DelRio Internet | Contacto",
     "¿Tenés dudas o necesitás asesoramiento? En DelRio Internet te atendemos por WhatsApp, por teléfono o en nuestra oficina de Perdriel, Mendoza.",
-  keywords: [
-    "contratar internet en Mendoza",
-    "contratar internet en Perdriel",
-    "contacto proveedor de internet Mendoza",
-    "soporte técnico internet Mendoza",
-    "atención al cliente internet Mendoza",
-  ],
-  alternates: {
-    canonical: "/contacto",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  authors: [{ name: "DelRio Internet", url: "https://delriointernet.com.ar" }],
-  publisher: "DelRio Internet",
-};
+    {
+      robots: { index: true, follow: true },
+      authors: [
+        { name: "DelRio Internet", url: "https://delriointernet.com.ar" },
+      ],
+      publisher: "DelRio Internet",
+      keywords: [
+        "contratar internet en Mendoza",
+        "contratar internet en Perdriel",
+        "contacto proveedor de internet Mendoza",
+        "soporte técnico internet Mendoza",
+        "atención al cliente internet Mendoza",
+      ],
+    },
+  );
 
 const CANALES = [
   {
@@ -48,13 +50,14 @@ const CANALES = [
   },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage({ params }: ParamsIdioma) {
+  await fijarIdioma(params);
   return (
     <div className="v4 con">
       <main>
         <Cabecera momento="noche">
-          <h1>Contactanos</h1>
-          <p>Elegí el área y escribinos por WhatsApp.</p>
+          <h1>{t("Contactanos")}</h1>
+          <p>{t("Elegí el área y escribinos por WhatsApp.")}</p>
         </Cabecera>
         <section className="canales">
           <div className="wrap">
@@ -67,14 +70,14 @@ export default function ContactPage() {
                     etiqueta={`contacto_${c.area}`}
                     className=""
                   >
-                    <h2>{c.nombre}</h2>
-                    <p>{c.detalle}</p>
+                    <h2>{t(c.nombre as Clave)}</h2>
+                    <p>{t(c.detalle as Clave)}</p>
                     <b>
                       {c.numero
                         .replace("+54 ", "")
                         .replace(/(\d{3}) (\d{3})(\d{4})/, "$1 $2 $3")}
                     </b>
-                    <span>Escribir por WhatsApp</span>
+                    <span>{t("Escribir por WhatsApp")}</span>
                   </BotonWhatsApp>
                 </li>
               ))}
@@ -85,19 +88,19 @@ export default function ContactPage() {
           <div className="wrap">
             <ContactForm />
             <div className="ofi">
-              <h2>Vení a la oficina</h2>
+              <h2>{t("Vení a la oficina")}</h2>
               <p>{contactos.fisico.direccion}</p>
               <dl>
                 <div>
-                  <dt>Lunes a viernes</dt>
-                  <dd>8:30 a 18:00</dd>
+                  <dt>{t("Lunes a viernes")}</dt>
+                  <dd>{t("8:30 a 18:00")}</dd>
                 </div>
                 <div>
-                  <dt>Sábados</dt>
-                  <dd>9:00 a 13:00</dd>
+                  <dt>{t("Sábados")}</dt>
+                  <dd>{t("9:00 a 13:00")}</dd>
                 </div>
                 <div>
-                  <dt>Teléfono fijo</dt>
+                  <dt>{t("Teléfono fijo")}</dt>
                   <dd>
                     <a href={`tel:+54${contactos.fisico.telefono}`}>
                       261 476 4700
@@ -105,7 +108,7 @@ export default function ContactPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt>Correo</dt>
+                  <dt>{t("Correo")}</dt>
                   <dd>
                     <a href={`mailto:${contactos.emails.administracion}`}>
                       {contactos.emails.administracion}
@@ -119,7 +122,7 @@ export default function ContactPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Cómo llegar
+                {t("Cómo llegar")}
               </a>
             </div>
           </div>

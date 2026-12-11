@@ -1,6 +1,8 @@
+import { enlace, idioma, t } from "@/i18n/servidor";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { Clave } from "@/i18n/textos";
 import { contactos } from "@/lib/contacto";
 import { logos, pesos, type Plan } from "@/lib/sitio";
 import { BotonWhatsApp } from "./BotonWhatsApp";
@@ -16,9 +18,9 @@ export function Portada() {
         <Paisaje />
         <div className="wrap t1">
           <h1>
-            Tu{" "}
+            {t("Tu")}{" "}
             <span className="sub">
-              conexión
+              {t("conexión")}
               <svg
                 viewBox="0 0 300 20"
                 preserveAspectRatio="none"
@@ -37,23 +39,26 @@ export function Portada() {
                 />
               </svg>
             </span>{" "}
-            con el mundo, más humana que nunca.
+            {t("con el mundo, más humana que nunca.")}
           </h1>
           <p>
-            Conectá tu hogar con fibra óptica en Mendoza junto a DelRio
-            Internet. Planes confiables, atención cercana y la velocidad que
-            necesitás todos los días.
+            {t(
+              "Conectá tu hogar con fibra óptica en Mendoza junto a DelRio Internet. Planes confiables, atención cercana y la velocidad que necesitás todos los días.",
+            )}
           </p>
           <Zona />
         </div>
         <div className="wrap t2">
-          <p className="h">Conectamos personas, lugares y oportunidades.</p>
+          <p className="h">
+            {t("Conectamos personas, lugares y oportunidades.")}
+          </p>
           <p>
-            En cada rincón de Mendoza, llevamos más que internet: llevamos
-            conexión y confianza.
+            {t(
+              "En cada rincón de Mendoza, llevamos más que internet: llevamos conexión y confianza.",
+            )}
           </p>
           <a className="btn" href="#planes">
-            Ver los planes
+            {t("Ver los planes")}
           </a>
         </div>
       </div>
@@ -67,7 +72,7 @@ export function PorQue({ foto }: { foto: "2" | "4" }) {
       <div className="corte">
         <Image
           src={`/carrousel/${foto}.webp`}
-          alt="Una familia en el living de su casa"
+          alt={t("Una familia en el living de su casa")}
           width={1500}
           height={1000}
           sizes="(max-width: 820px) 100vw, 62vw"
@@ -76,31 +81,35 @@ export function PorQue({ foto }: { foto: "2" | "4" }) {
       </div>
       <div className="wrap">
         <div>
-          <h2>¿Por qué elegir DelRio Internet?</h2>
+          <h2>{t("¿Por qué elegir DelRio Internet?")}</h2>
           <p>
-            Conectividad estable, soporte cercano y una red pensada para tu día
-            a día.
+            {t(
+              "Conectividad estable, soporte cercano y una red pensada para tu día a día.",
+            )}
           </p>
           <dl>
             <div>
-              <dt>Atención real</dt>
+              <dt>{t("Atención real")}</dt>
               <dd>
-                Hablás con personas, no con bots. Soporte cercano cuando lo
-                necesitás.
+                {t(
+                  "Hablás con personas, no con bots. Soporte cercano cuando lo necesitás.",
+                )}
               </dd>
             </div>
             <div>
-              <dt>Red propia</dt>
+              <dt>{t("Red propia")}</dt>
               <dd>
-                Infraestructura propia que asegura estabilidad y mejor
-                rendimiento.
+                {t(
+                  "Infraestructura propia que asegura estabilidad y mejor rendimiento.",
+                )}
               </dd>
             </div>
             <div>
-              <dt>Respuesta rápida</dt>
+              <dt>{t("Respuesta rápida")}</dt>
               <dd>
-                Resolución ágil de problemas para que no pierdas tiempo sin
-                conexión.
+                {t(
+                  "Resolución ágil de problemas para que no pierdas tiempo sin conexión.",
+                )}
               </dd>
             </div>
           </dl>
@@ -110,7 +119,7 @@ export function PorQue({ foto }: { foto: "2" | "4" }) {
   );
 }
 
-const CUARTOS: [string, number, number, number, number][] = [
+const CUARTOS: [Clave, number, number, number, number][] = [
   ["Living", 20, 220, 250, 160],
   ["Cocina", 270, 220, 150, 160],
   ["Estudio", 420, 220, 160, 160],
@@ -137,38 +146,45 @@ export function RedInterna() {
     <section className="interna" id="red-interna">
       <div className="wrap">
         <div>
-          <h2>Trazados de red interna y conectividad dentro de tu espacio</h2>
+          <h2>
+            {t("Trazados de red interna y conectividad dentro de tu espacio")}
+          </h2>
           <p>
-            Diseñamos e instalamos el recorrido interno de tu red para que la
-            conexión llegue a cada ambiente, con una estructura prolija, estable
-            y lista para escalar cuando lo necesites.
+            {t(
+              "Diseñamos e instalamos el recorrido interno de tu red para que la conexión llegue a cada ambiente, con una estructura prolija, estable y lista para escalar cuando lo necesites.",
+            )}
           </p>
           <ul>
             <li>
-              Distribución inteligente para mejorar cobertura en habitaciones,
-              oficinas y áreas de trabajo.
+              {t(
+                "Distribución inteligente para mejorar cobertura en habitaciones, oficinas y áreas de trabajo.",
+              )}
             </li>
             <li>
-              Conectividad estable para TV, cámaras, notebooks, consolas y
-              dispositivos IoT.
+              {t(
+                "Conectividad estable para TV, cámaras, notebooks, consolas y dispositivos IoT.",
+              )}
             </li>
             <li>
-              Asesoramiento técnico personalizado antes, durante y después de la
-              instalación.
+              {t(
+                "Asesoramiento técnico personalizado antes, durante y después de la instalación.",
+              )}
             </li>
           </ul>
           <BotonWhatsApp
             mensaje="¡Hola! Quiero cotizar el servicio de trazado de red interna y conectividad para mi domicilio, local u oficina."
             etiqueta="home_trazado_red"
           >
-            Cotizar trazado y conectividad
+            {t("Cotizar trazado y conectividad")}
           </BotonWhatsApp>
         </div>
         <svg
           className="plano"
           viewBox="0 0 600 430"
           role="img"
-          aria-label="Plano de una casa con la conexión llegando a cada ambiente"
+          aria-label={t(
+            "Plano de una casa con la conexión llegando a cada ambiente",
+          )}
         >
           <defs>
             <DegradeHilo id="hilo2" ancho={600} />
@@ -180,7 +196,7 @@ export function RedInterna() {
                 x={n === "Living" ? x + 60 : x + 16}
                 y={y > 200 ? y + h - 16 : y + 30}
               >
-                {n}
+                {t(n)}
               </text>
             </g>
           ))}
@@ -235,7 +251,7 @@ export function Logos({ nombres }: { nombres: string[] }) {
               href={sitio}
               target="_blank"
               rel="noopener noreferrer"
-              title={`Sitio oficial de ${nombre}`}
+              title={t("Sitio oficial de {nombre}", { nombre })}
               aria-hidden={v > 0}
               tabIndex={v > 0 ? -1 : undefined}
             >
@@ -260,45 +276,49 @@ export function EmpresasInicio() {
     <section className="emp">
       <div className="wrap">
         <div className="emp-h">
-          <h2>Internet para Empresas</h2>
+          <h2>{t("Internet para Empresas")}</h2>
           <p>
-            Potenciá tu negocio con conexiones dedicadas, velocidades simétricas
-            garantizadas y soporte técnico prioritario diseñado para empresas
-            que no pueden esperar.
+            {t(
+              "Potenciá tu negocio con conexiones dedicadas, velocidades simétricas garantizadas y soporte técnico prioritario diseñado para empresas que no pueden esperar.",
+            )}
           </p>
         </div>
         <dl>
           <div>
-            <dt>Velocidad simétrica</dt>
+            <dt>{t("Velocidad simétrica")}</dt>
             <dd>
-              Misma velocidad de subida y bajada, ideal para videoconferencias,
-              transferencias de archivos y operaciones en la nube.
+              {t(
+                "Misma velocidad de subida y bajada, ideal para videoconferencias, transferencias de archivos y operaciones en la nube.",
+              )}
             </dd>
           </div>
           <div>
-            <dt>Soporte prioritario</dt>
+            <dt>{t("Soporte prioritario")}</dt>
             <dd>
-              Atención técnica dedicada con resolución en menos de 24 horas
-              hábiles y canal directo de comunicación.
+              {t(
+                "Atención técnica dedicada con resolución en menos de 24 horas hábiles y canal directo de comunicación.",
+              )}
             </dd>
           </div>
           <div>
-            <dt>SLA garantizado</dt>
+            <dt>{t("SLA garantizado")}</dt>
             <dd>
-              Acuerdos de nivel de servicio con tiempo de actividad garantizado
-              y compensaciones en caso de incumplimiento.
+              {t(
+                "Acuerdos de nivel de servicio con tiempo de actividad garantizado y compensaciones en caso de incumplimiento.",
+              )}
             </dd>
           </div>
         </dl>
-        <Link className="btn" href="/empresas">
-          Conocé nuestros planes empresariales
+        <Link className="btn" href={enlace("/empresas")}>
+          {t("Conocé nuestros planes empresariales")}
         </Link>
       </div>
       <div className="emp-l">
-        <h3>Empresas que confían en nosotros</h3>
+        <h3>{t("Empresas que confían en nosotros")}</h3>
         <p>
-          Conectamos a las empresas que impulsan el desarrollo de nuestra
-          región.
+          {t(
+            "Conectamos a las empresas que impulsan el desarrollo de nuestra región.",
+          )}
         </p>
         <div className="rows">
           <div className="row-m">
@@ -333,33 +353,36 @@ export function Eventos() {
   return (
     <section className="eventos" id="eventos">
       <div className="wrap">
-        <h2>Internet y conectividad para eventos</h2>
+        <h2>{t("Internet y conectividad para eventos")}</h2>
         <ContadorEventos />
         <p>
-          Diseñamos soluciones de red para festivales, ferias, congresos y
-          encuentros de gran escala, con cobertura estable. Cada punto del fondo
-          es una persona conectada.
+          {t(
+            "Diseñamos soluciones de red para festivales, ferias, congresos y encuentros de gran escala, con cobertura estable. Cada punto del fondo es una persona conectada.",
+          )}
         </p>
         <dl>
           <div>
-            <dt>Cobertura total</dt>
+            <dt>{t("Cobertura total")}</dt>
             <dd>
-              Implementación de puntos de acceso estratégicos para áreas de alta
-              densidad, con roaming fluido y señal estable.
+              {t(
+                "Implementación de puntos de acceso estratégicos para áreas de alta densidad, con roaming fluido y señal estable.",
+              )}
             </dd>
           </div>
           <div>
-            <dt>Alta concurrencia</dt>
+            <dt>{t("Alta concurrencia")}</dt>
             <dd>
-              Arquitectura optimizada para soportar miles de dispositivos
-              simultáneos sin afectar la experiencia del público.
+              {t(
+                "Arquitectura optimizada para soportar miles de dispositivos simultáneos sin afectar la experiencia del público.",
+              )}
             </dd>
           </div>
           <div>
-            <dt>Red por zonas</dt>
+            <dt>{t("Red por zonas")}</dt>
             <dd>
-              Segmentación de la conectividad para prensa, producción,
-              organización y público general, con mayor orden y rendimiento.
+              {t(
+                "Segmentación de la conectividad para prensa, producción, organización y público general, con mayor orden y rendimiento.",
+              )}
             </dd>
           </div>
         </dl>
@@ -367,7 +390,7 @@ export function Eventos() {
           mensaje="¡Hola! Quiero cotizar internet y conectividad para un evento."
           etiqueta="home_eventos"
         >
-          Cotizar conectividad para eventos
+          {t("Cotizar conectividad para eventos")}
         </BotonWhatsApp>
       </div>
     </section>
@@ -379,7 +402,9 @@ export function Nosotros() {
     <section className="nos" id="sobre-nosotros">
       <div className="wrap">
         <p className="frase">
-          {"Más que una conexión, impulsamos tu manera de vivir el mundo digital."
+          {t(
+            "Más que una conexión, impulsamos tu manera de vivir el mundo digital.",
+          )
             .split(" ")
             .map((p, i) => (
               <span key={i}>{p} </span>
@@ -387,37 +412,36 @@ export function Nosotros() {
         </p>
         <div className="nos-g">
           <div>
-            <h2>Sobre nosotros</h2>
+            <h2>{t("Sobre nosotros")}</h2>
             <p>
-              En DelRio Internet unimos tecnología y cercanía para que cada
-              hogar mendocino disfrute de una conexión estable, rápida y
-              confiable. Nacimos en Luján de Cuyo y, desde hace más de seis
-              años, conectamos familias, empresas y personas con atención
-              personalizada y soporte real.
+              {t(
+                "En DelRio Internet unimos tecnología y cercanía para que cada hogar mendocino disfrute de una conexión estable, rápida y confiable. Nacimos en Luján de Cuyo y, desde hace más de seis años, conectamos familias, empresas y personas con atención personalizada y soporte real.",
+              )}
             </p>
           </div>
           <dl>
             <div>
-              <dt>Visión</dt>
+              <dt>{t("Visión")}</dt>
               <dd>
-                Ser la empresa de conectividad referente en Mendoza, reconocida
-                por la calidad de su servicio, la innovación constante y la
-                cercanía con sus clientes.
+                {t(
+                  "Ser la empresa de conectividad referente en Mendoza, reconocida por la calidad de su servicio, la innovación constante y la cercanía con sus clientes.",
+                )}
               </dd>
             </div>
             <div>
-              <dt>Misión</dt>
+              <dt>{t("Misión")}</dt>
               <dd>
-                Brindar internet de alta calidad con un trato personalizado,
-                asegurando conexiones estables, rápidas y confiables para cada
-                hogar mendocino.
+                {t(
+                  "Brindar internet de alta calidad con un trato personalizado, asegurando conexiones estables, rápidas y confiables para cada hogar mendocino.",
+                )}
               </dd>
             </div>
             <div>
-              <dt>Valores</dt>
+              <dt>{t("Valores")}</dt>
               <dd>
-                Atención humana más cercana que nunca. Calidad y confiabilidad
-                en cada conexión. Soporte rápido y eficiente.
+                {t(
+                  "Atención humana más cercana que nunca. Calidad y confiabilidad en cada conexión. Soporte rápido y eficiente.",
+                )}
               </dd>
             </div>
           </dl>
@@ -431,24 +455,24 @@ export function YaSosCliente() {
   return (
     <section className="ayuda">
       <div className="w">
-        <h2>Si ya sos cliente</h2>
+        <h2>{t("Si ya sos cliente")}</h2>
         <ul>
           <li>
-            <Link href="/ayuda">
-              <b>Pagar la factura</b>
-              <span>Medios de pago y recibos</span>
+            <Link href={enlace("/ayuda")}>
+              <b>{t("Pagar la factura")}</b>
+              <span>{t("Medios de pago y recibos")}</span>
             </Link>
           </li>
           <li>
-            <Link href="/ayuda">
-              <b>Cambiar la clave del WiFi</b>
-              <span>Paso a paso, desde el celular</span>
+            <Link href={enlace("/ayuda")}>
+              <b>{t("Cambiar la clave del WiFi")}</b>
+              <span>{t("Paso a paso, desde el celular")}</span>
             </Link>
           </li>
           <li>
-            <Link href="/ayuda">
-              <b>Internet lento o cortado</b>
-              <span>Qué revisar antes de llamar</span>
+            <Link href={enlace("/ayuda")}>
+              <b>{t("Internet lento o cortado")}</b>
+              <span>{t("Qué revisar antes de llamar")}</span>
             </Link>
           </li>
           <li>
@@ -458,7 +482,7 @@ export function YaSosCliente() {
               etiqueta="ya_sos_cliente_soporte"
               className=""
             >
-              <b>Hablar con soporte</b>
+              <b>{t("Hablar con soporte")}</b>
               <span>{contactos.soporte.numero}</span>
             </BotonWhatsApp>
           </li>
@@ -476,7 +500,7 @@ export function PortadaHogar() {
       <div className="hh-f">
         <Image
           src="/carrousel/2.webp"
-          alt="Una familia mirando una película en el living"
+          alt={t("Una familia mirando una película en el living")}
           width={1500}
           height={1000}
           sizes="(max-width: 820px) 100vw, 62vw"
@@ -485,13 +509,14 @@ export function PortadaHogar() {
         />
       </div>
       <div className="wrap">
-        <h1>DelRio Internet Hogar</h1>
+        <h1>{t("DelRio Internet Hogar")}</h1>
         <p>
-          Conectá tu hogar con velocidades simétricas, WiFi 6* y soporte
-          confiable. Elegí el plan que mejor se adapte a vos.
+          {t(
+            "Conectá tu hogar con velocidades simétricas, WiFi 6* y soporte confiable. Elegí el plan que mejor se adapte a vos.",
+          )}
         </p>
         <a className="btn" href="#planes">
-          Ver planes
+          {t("Ver planes")}
         </a>
       </div>
     </section>
@@ -502,17 +527,17 @@ export function Beneficios() {
   return (
     <section className="bene">
       <div className="wrap">
-        <h2>Beneficios de DelRio Internet Hogar</h2>
+        <h2>{t("Beneficios de DelRio Internet Hogar")}</h2>
         <ul>
-          <li>Velocidades simétricas en todos los planes</li>
-          <li>Soporte remoto con resolución rápida</li>
-          <li>Instalación profesional incluida</li>
-          <li>WiFi 6* con mejor cobertura y rendimiento</li>
+          <li>{t("Velocidades simétricas en todos los planes")}</li>
+          <li>{t("Soporte remoto con resolución rápida")}</li>
+          <li>{t("Instalación profesional incluida")}</li>
+          <li>{t("WiFi 6* con mejor cobertura y rendimiento")}</li>
         </ul>
         <p>
-          * La disponibilidad de la tecnología WiFi 6 depende del equipo del
-          cliente. Recomendamos verificar la compatibilidad de tus dispositivos
-          para aprovechar esta tecnología.
+          {t(
+            "* La disponibilidad de la tecnología WiFi 6 depende del equipo del cliente. Recomendamos verificar la compatibilidad de tus dispositivos para aprovechar esta tecnología.",
+          )}
         </p>
       </div>
     </section>
@@ -521,13 +546,13 @@ export function Beneficios() {
 
 export function TablaPlanes({ planes }: { planes: Plan[] }) {
   const fila = (
-    titulo: string,
+    titulo: Clave | "",
     celda: (i: number) => ReactNode,
     clase = "",
   ) => (
     <tr className={clase}>
       <th scope="row" className={titulo ? undefined : "v"}>
-        {titulo}
+        {titulo && t(titulo)}
       </th>
       {planes.map((p, i) => (
         <td key={p.nombre} className={p.recomendado ? "rec" : undefined}>
@@ -539,12 +564,12 @@ export function TablaPlanes({ planes }: { planes: Plan[] }) {
   return (
     <section className="tabla" id="comparar">
       <div className="w">
-        <h2>Los planes, lado a lado</h2>
+        <h2>{t("Los planes, lado a lado")}</h2>
         <div
           className="scroll"
           tabIndex={0}
           role="region"
-          aria-label="Comparación de planes"
+          aria-label={t("Comparación de planes")}
         >
           <table>
             <thead>
@@ -557,36 +582,41 @@ export function TablaPlanes({ planes }: { planes: Plan[] }) {
                     className={p.recomendado ? "rec" : undefined}
                   >
                     {p.nombre}
-                    {p.recomendado && <span>El que recomendamos</span>}
+                    {p.recomendado && <span>{t("El que recomendamos")}</span>}
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {fila("Velocidad", (i) => `${planes[i].megas} megas`, "t-mb")}
+              {fila(
+                "Velocidad",
+                (i) => t("{n} megas", { n: planes[i].megas }),
+                "t-mb",
+              )}
               {fila(
                 "Por mes",
                 (i) => (
                   <>
-                    {pesos(planes[i].precio)}
+                    {pesos(planes[i].precio, idioma())}
                     <small hidden={planes[i].sinImpuestos === null}>
-                      Sin impuestos nacionales:{" "}
-                      {pesos(planes[i].sinImpuestos ?? 0)}
+                      {t("Sin impuestos nacionales:")}{" "}
+                      {pesos(planes[i].sinImpuestos ?? 0, idioma())}
                     </small>
                   </>
                 ),
                 "t-p",
               )}
-              {fila("Subida", (i) => `${planes[i].megas} megas`)}
+              {fila("Subida", (i) => t("{n} megas", { n: planes[i].megas }))}
               {planes.every((p) => p.para) &&
                 fila("Pensado para", (i) => planes[i].para)}
-              {fila("Router y televisión", () => "Incluidos")}
+              {fila("Router / ONT", () => t("Incluido"))}
+              {fila("Plataforma de TV y streaming", () => t("Incluida"))}
               {fila("", (i) => (
                 <BotonWhatsApp
                   mensaje={`¡Hola! Quiero contratar el plan ${planes[i].nombre} de ${planes[i].megas} megas.`}
                   etiqueta={`tabla_hogar_plan_${planes[i].nombre.toLowerCase()}`}
                 >
-                  Pedir {planes[i].megas} megas
+                  {t("Pedir {n} megas", { n: planes[i].megas })}
                 </BotonWhatsApp>
               ))}
             </tbody>
@@ -601,7 +631,7 @@ export function Pasos() {
   return (
     <section className="pasos">
       <div className="w">
-        <h2>Cómo te conectás</h2>
+        <h2>{t("Cómo te conectás")}</h2>
         <div className="hilo-p" aria-hidden="true">
           <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
             <defs>
@@ -618,18 +648,23 @@ export function Pasos() {
         </div>
         <ol>
           <li>
-            <h3>Nos pasás tu dirección</h3>
-            <p>Por WhatsApp. Te confirmamos si la fibra llega hasta tu casa.</p>
-          </li>
-          <li>
-            <h3>Elegís plan y día</h3>
-            <p>Coordinamos la visita en el horario que te quede bien.</p>
-          </li>
-          <li>
-            <h3>Va un técnico</h3>
+            <h3>{t("Nos pasás tu dirección")}</h3>
             <p>
-              Tiende la fibra, deja el router andando y prueba la conexión con
-              vos.
+              {t(
+                "Por WhatsApp. Te confirmamos si la fibra llega hasta tu casa.",
+              )}
+            </p>
+          </li>
+          <li>
+            <h3>{t("Elegís plan y día")}</h3>
+            <p>{t("Coordinamos la visita en el horario que te quede bien.")}</p>
+          </li>
+          <li>
+            <h3>{t("Va un técnico")}</h3>
+            <p>
+              {t(
+                "Tiende la fibra, deja el router andando y prueba la conexión con vos.",
+              )}
             </p>
           </li>
         </ol>
@@ -638,7 +673,7 @@ export function Pasos() {
   );
 }
 
-const PREGUNTAS = [
+const PREGUNTAS: [Clave, Clave][] = [
   [
     "¿Qué quiere decir que sea simétrico?",
     "Que subís a la misma velocidad que bajás. Se nota en las videollamadas, al mandar archivos y con las cámaras de seguridad.",
@@ -661,12 +696,12 @@ export function Preguntas() {
   return (
     <section className="faq">
       <div className="w">
-        <h2>Antes de contratar</h2>
+        <h2>{t("Antes de contratar")}</h2>
         <div>
           {PREGUNTAS.map(([p, r], i) => (
             <details key={p} open={i === 0}>
-              <summary>{p}</summary>
-              <p>{r}</p>
+              <summary>{t(p)}</summary>
+              <p>{t(r)}</p>
             </details>
           ))}
         </div>

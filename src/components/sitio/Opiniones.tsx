@@ -1,23 +1,26 @@
 "use client";
 
+import { LOCALES, type Idioma } from "@/i18n/idiomas";
+import { useIdioma } from "@/i18n/cliente";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { contactos } from "@/lib/contacto";
 import { COLORES, type DatosGoogle } from "@/lib/sitio";
 import { cn } from "@/lib/utils";
 
 // Mientras dure la visita se usa la misma respuesta al volver a esta página.
-let pedido: Promise<DatosGoogle> | undefined;
+const pedidos: Partial<Record<Idioma, Promise<DatosGoogle>>> = {};
 
-function pedir() {
-  pedido ??= fetch("/api/opiniones").then((r) => {
+function pedir(lang: Idioma) {
+  pedidos[lang] ??= fetch(`/api/opiniones?lang=${lang}`).then((r) => {
     if (!r.ok) throw new Error(String(r.status));
     return r.json();
   });
-  return pedido;
+  return pedidos[lang];
 }
 
 /** Opiniones de Google Maps, textuales. Si Google no responde, queda el enlace. */
 export default function Opiniones() {
+  const { t, lang } = useIdioma();
   const lista = useRef<HTMLUListElement>(null);
   const seccion = useRef<HTMLElement>(null);
   const parado = useRef(false);
@@ -49,7 +52,7 @@ export default function Opiniones() {
       ([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
-        pedir().then(mostrar, () => {});
+        pedir(lang).then(mostrar, () => {});
       },
       { rootMargin: "800px" },
     );
@@ -59,7 +62,7 @@ export default function Opiniones() {
       removeEventListener("scroll", alBajar);
       io.disconnect();
     };
-  }, []);
+  }, [lang]);
 
   function mover(d: number) {
     const l = lista.current;
@@ -79,11 +82,11 @@ export default function Opiniones() {
   function marcar() {
     const l = lista.current;
     if (!l) return;
-    const t = l.scrollWidth - l.clientWidth;
+    const resto = l.scrollWidth - l.clientWidth;
     const v = l.clientWidth / l.scrollWidth;
     setBarra({
       ancho: v * 100,
-      izq: (t > 0 ? l.scrollLeft / t : 0) * (1 - v) * 100,
+      izq: (resto > 0 ? l.scrollLeft / resto : 0) * (1 - v) * 100,
     });
   }
 
@@ -122,7 +125,7 @@ export default function Opiniones() {
   }, []);
 
   const parar = () => (parado.current = true);
-  const nota = datos?.nota.toLocaleString("es-AR");
+  const nota = datos?.nota.toLocaleString(LOCALES[lang]);
   const opiniones = [...(datos?.opiniones ?? [])].sort(
     (a, b) => b.nota - a.nota,
   );
@@ -134,9 +137,9 @@ export default function Opiniones() {
       aria-labelledby="opiniones"
     >
       <div className="ops-h">
-        <h2 id="opiniones">Lo que dicen nuestros clientes</h2>
+        <h2 id="opiniones">{t("Lo que dicen nuestros clientes")}</h2>
         <p>
-          Reseñas publicadas en <span translate="no">Google Maps</span>.
+          {t("Reseñas publicadas en")} <span translate="no">Google Maps</span>.
         </p>
       </div>
       <div className="ops-g">
@@ -145,21 +148,21 @@ export default function Opiniones() {
             <>
               <p className="ops-n">
                 <b>{nota}</b>
-                <span>de 5</span>
+                <span>{t("de 5")}</span>
               </p>
               <p
                 className="ops-s"
                 role="img"
-                aria-label={`${nota} de 5 estrellas`}
+                aria-label={t("{n} de 5 estrellas", { n: nota ?? "" })}
                 style={{ "--n": `${datos.nota * 20}%` } as CSSProperties}
               >
                 <i>★★★★★</i>
               </p>
-              <p>Promedio de {datos.total} opiniones</p>
+              <p>{t("Promedio de {n} opiniones", { n: datos.total })}</p>
             </>
           ) : (
             <p className="ops-v">
-              Leé las opiniones de nuestros clientes en{" "}
+              {t("Leé las opiniones de nuestros clientes en")}{" "}
               <span translate="no">Google Maps</span>.
             </p>
           )}
@@ -169,7 +172,7 @@ export default function Opiniones() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Leer todas en Google
+            {t("Leer todas en Google")}
           </a>
         </div>
         {opiniones.length > 0 && (
@@ -192,7 +195,7 @@ export default function Opiniones() {
                   <p
                     className="ops-e"
                     role="img"
-                    aria-label={`${o.nota} de 5 estrellas`}
+                    aria-label={t("{n} de 5 estrellas", { n: o.nota })}
                   >
                     {"★".repeat(Math.round(o.nota))}
                   </p>
@@ -203,7 +206,7 @@ export default function Opiniones() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Ver en <span translate="no">Google Maps</span>
+                    {t("Ver en")} <span translate="no">Google Maps</span>
                   </a>
                   <div>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -241,7 +244,7 @@ export default function Opiniones() {
               <div className="ops-b">
                 <button
                   type="button"
-                  aria-label="Opiniones anteriores"
+                  aria-label={t("Opiniones anteriores")}
                   onClick={() => {
                     parar();
                     mover(-1);
@@ -249,7 +252,7 @@ export default function Opiniones() {
                 />
                 <button
                   type="button"
-                  aria-label="Opiniones siguientes"
+                  aria-label={t("Opiniones siguientes")}
                   onClick={() => {
                     parar();
                     mover(1);
@@ -258,8 +261,9 @@ export default function Opiniones() {
               </div>
             </div>
             <p className="ops-a">
-              Selección de Google, primero las mejor calificadas. Google no
-              verifica las reseñas.
+              {t(
+                "Selección de Google, primero las mejor calificadas. Google no verifica las reseñas.",
+              )}
             </p>
           </div>
         )}

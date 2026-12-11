@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
+import { ProveedorIdioma } from "@/i18n/cliente";
+import { IDIOMAS, LOCALES } from "@/i18n/idiomas";
+import { fijarIdioma, type ParamsIdioma } from "@/i18n/servidor";
+import { textosCliente } from "@/i18n/textos";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import Adicionales from "@/components/layout/Adicionales";
@@ -56,17 +60,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export const generateStaticParams = () => IDIOMAS.map((lang) => ({ lang }));
+
+export default async function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+  params,
+}: ParamsIdioma & { children: React.ReactNode }) {
+  const lang = await fijarIdioma(params);
+
   return (
-    <html lang="es-AR">
+    <html lang={LOCALES[lang]}>
       <body className={`${getMonserrat.variable} antialiased`}>
-        <Navbar />
-        {children}
-        <Footer />
+        <ProveedorIdioma lang={lang} textos={textosCliente[lang]}>
+          <Navbar />
+          {children}
+          <Footer />
+        </ProveedorIdioma>
 
         {!process.env.NEXT_PUBLIC_VISTA_PREVIA && <Adicionales />}
       </body>

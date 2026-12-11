@@ -1,3 +1,5 @@
+import { t } from "@/i18n/servidor";
+
 const API =
   process.env.CELERIS_API_URL ??
   "https://api-275789303139.southamerica-west1.run.app/api";
@@ -48,7 +50,7 @@ export const leerEstado = (revalidate: number) =>
   consultarCeleris<Estado>("estado", revalidate);
 
 export function duracion(seg: number) {
-  if (seg < 60) return seg > 0 ? "menos de 1 min" : "0 min";
+  if (seg < 60) return seg > 0 ? t("menos de 1 min") : "0 min";
   const min = Math.round(seg / 60);
   if (min < 60) return `${min} min`;
   return `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ""}`;

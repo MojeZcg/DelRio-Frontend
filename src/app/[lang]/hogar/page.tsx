@@ -1,3 +1,4 @@
+import { fijarIdioma, metadatos, type ParamsIdioma } from "@/i18n/servidor";
 import Animaciones from "@/components/sitio/Animaciones";
 import BarraPlanes from "@/components/sitio/BarraPlanes";
 import Elegir from "@/components/sitio/Elegir";
@@ -14,29 +15,30 @@ import {
 } from "@/components/sitio/secciones";
 import { leerPlanes } from "@/lib/planes";
 
-export const metadata = {
-  title: "DelRio Internet | Internet para tu hogar en Mendoza",
-  description:
+export const generateMetadata = ({ params }: ParamsIdioma) =>
+  metadatos(
+    params,
+    "/hogar",
+    "DelRio Internet | Internet para tu hogar en Mendoza",
     "Disfrutá en tu casa de una conexión estable y veloz con DelRio Internet: planes simétricos para streaming, videollamadas y gaming, con soporte confiable e instalación profesional.",
-  keywords: [
-    "internet residencial en Perdriel",
-    "internet residencial en Mendoza",
-    "internet para el hogar en Mendoza",
-    "fibra óptica hogar Mendoza",
-    "wifi para casa en Mendoza",
-  ],
-  alternates: {
-    canonical: "/hogar",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  authors: [{ name: "DelRio Internet", url: "https://delriointernet.com.ar" }],
-  publisher: "DelRio Internet",
-};
+    {
+      robots: { index: true, follow: true },
+      authors: [
+        { name: "DelRio Internet", url: "https://delriointernet.com.ar" },
+      ],
+      publisher: "DelRio Internet",
+      keywords: [
+        "internet residencial en Perdriel",
+        "internet residencial en Mendoza",
+        "internet para el hogar en Mendoza",
+        "fibra óptica hogar Mendoza",
+        "wifi para casa en Mendoza",
+      ],
+    },
+  );
 
-export default async function InternetHogarPage() {
+export default async function InternetHogarPage({ params }: ParamsIdioma) {
+  await fijarIdioma(params);
   const planes = await leerPlanes();
 
   return (

@@ -1,3 +1,11 @@
+import { LOCALES } from "@/i18n/idiomas";
+import {
+  fijarIdioma,
+  metadatos,
+  t,
+  idioma,
+  type ParamsIdioma,
+} from "@/i18n/servidor";
 import type { CSSProperties } from "react";
 import Aclaracion from "@/components/sitio/Aclaracion";
 import { BotonWhatsApp } from "@/components/sitio/BotonWhatsApp";
@@ -11,29 +19,30 @@ import { leerEstado } from "@/lib/estado";
 import { contactos } from "@/lib/contacto";
 import "./empresas.css";
 
-export const metadata = {
-  title: "DelRio Internet | Internet para Empresas en Mendoza",
-  description:
+export const generateMetadata = ({ params }: ParamsIdioma) =>
+  metadatos(
+    params,
+    "/empresas",
+    "DelRio Internet | Internet para Empresas en Mendoza",
     "Impulsá tu negocio con DelRio Internet: conectividad para empresas con alta velocidad simétrica, estabilidad y soporte técnico especializado para que tu empresa no se detenga.",
-  keywords: [
-    "internet empresarial en Mendoza",
-    "internet para empresas en Perdriel",
-    "fibra óptica empresarial Mendoza",
-    "internet dedicado Mendoza",
-    "internet simétrico empresas Mendoza",
-  ],
-  alternates: {
-    canonical: "/empresas",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  authors: [{ name: "DelRio Internet", url: "https://delriointernet.com.ar" }],
-  publisher: "DelRio Internet",
-};
+    {
+      robots: { index: true, follow: true },
+      authors: [
+        { name: "DelRio Internet", url: "https://delriointernet.com.ar" },
+      ],
+      publisher: "DelRio Internet",
+      keywords: [
+        "internet empresarial en Mendoza",
+        "internet para empresas en Perdriel",
+        "fibra óptica empresarial Mendoza",
+        "internet dedicado Mendoza",
+        "internet simétrico empresas Mendoza",
+      ],
+    },
+  );
 
-export default async function EmpresasPage() {
+export default async function EmpresasPage({ params }: ParamsIdioma) {
+  await fijarIdioma(params);
   const datos = (await leerEstado(600))?.disponibilidad;
   // Con pocos días medidos el número no dice nada.
   const medida =
@@ -45,55 +54,60 @@ export default async function EmpresasPage() {
     <main className="corp">
       <header className="c-hero">
         <div className="wrap">
-          <span className="c-eye rv">DelRio Empresas</span>
+          <span className="c-eye rv">{t("DelRio Empresas")}</span>
           <h1 className="rv" style={{ "--d": ".1s" } as CSSProperties}>
-            Conectividad corporativa para empresas que{" "}
-            <span>no pueden detenerse.</span>
+            {t("Conectividad corporativa para empresas que")}{" "}
+            <span>{t("no pueden detenerse.")}</span>
           </h1>
           <p className="c-lead rv" style={{ "--d": ".2s" } as CSSProperties}>
-            Fibra óptica simétrica con ancho de banda garantizado, monitoreo
-            permanente y un ejecutivo de cuenta que conoce tu operación.
+            {t(
+              "Fibra óptica simétrica con ancho de banda garantizado, monitoreo permanente y un ejecutivo de cuenta que conoce tu operación.",
+            )}
           </p>
           <div className="ctas rv" style={{ "--d": ".3s" } as CSSProperties}>
             <a className="c-btn pri" href="#contacto-emp">
-              Agendar una reunión
+              {t("Agendar una reunión")}
             </a>
             <a className="c-btn sec" href="#modalidades">
-              Ver modalidades
+              {t("Ver modalidades")}
             </a>
           </div>
           <div className="kpis rv" style={{ "--d": ".4s" } as CSSProperties}>
             <div>
               <b>
-                <span data-count="99">99</span>,7%
+                <span data-count="99">99</span>
+                {t(",7%")}
               </b>
               <span>
-                disponibilidad del servicio{" "}
+                {t("disponibilidad del servicio")}{" "}
                 <Aclaracion id="aclara-kpi">
-                  Depende de lo negociado y contratado por cada empresa.
+                  {t("Depende de lo negociado y contratado por cada empresa.")}
                 </Aclaracion>
               </span>
             </div>
             <div>
               <b>
-                &lt;<span data-count="24">24</span> h
+                &lt;
+                <span data-count="24">24</span> h
               </b>
-              <span>resolución de incidencias, en horario hábil</span>
+              <span>{t("resolución de incidencias, en horario hábil")}</span>
             </div>
             <div>
               <b>1:1</b>
-              <span>subida igual a bajada, en todos los planes</span>
+              <span>{t("subida igual a bajada, en todos los planes")}</span>
             </div>
             <div>
               <b>24/7</b>
-              <span>monitoreo de la conexión en tiempo real</span>
+              <span>{t("monitoreo de la conexión en tiempo real")}</span>
             </div>
           </div>
         </div>
       </header>
 
       <section className="c-logos">
-        <p className="rv">Empresas de la región que confían en nosotros</p>
+        <p className="rv">
+          {t("Empresas de la región que confían en nosotros")}
+        </p>
         <div className="rows rv">
           <div className="row-m">
             <Logos
@@ -124,64 +138,71 @@ export default async function EmpresasPage() {
         <div className="wrap">
           <div className="cx-head">
             <div className="rv">
-              <span className="c-eye">Capacidades</span>
+              <span className="c-eye">{t("Capacidades")}</span>
               <h2 className="c-h2">
-                Infraestructura propia, <span>gestionada por personas.</span>
+                {t("Infraestructura propia,")}{" "}
+                <span>{t("gestionada por personas.")}</span>
               </h2>
             </div>
             <p className="c-lead rv" style={{ "--d": ".1s" } as CSSProperties}>
-              No revendemos ancho de banda: la red es nuestra, de punta a punta.
-              Eso nos permite garantizar velocidad, responder rápido y adaptar
-              el servicio a cada empresa.
+              {t(
+                "No revendemos ancho de banda: la red es nuestra, de punta a punta. Eso nos permite garantizar velocidad, responder rápido y adaptar el servicio a cada empresa.",
+              )}
             </p>
           </div>
           <div className="caps">
             <div className="cap rv">
               <span className="num">01</span>
-              <h3>Velocidad simétrica garantizada</h3>
+              <h3>{t("Velocidad simétrica garantizada")}</h3>
               <p>
-                El mismo rendimiento de carga y descarga para videoconferencias,
-                servidores y operaciones en la nube.
+                {t(
+                  "El mismo rendimiento de carga y descarga para videoconferencias, servidores y operaciones en la nube.",
+                )}
               </p>
             </div>
             <div className="cap rv" style={{ "--d": ".1s" } as CSSProperties}>
               <span className="num">02</span>
-              <h3>Ancho de banda dedicado</h3>
+              <h3>{t("Ancho de banda dedicado")}</h3>
               <p>
-                Capacidad reservada solo para tu empresa, con disponibilidad
-                continua y rendimiento constante.
+                {t(
+                  "Capacidad reservada solo para tu empresa, con disponibilidad continua y rendimiento constante.",
+                )}
               </p>
             </div>
             <div className="cap rv" style={{ "--d": ".2s" } as CSSProperties}>
               <span className="num">03</span>
-              <h3>Monitoreo proactivo</h3>
+              <h3>{t("Monitoreo proactivo")}</h3>
               <p>
-                Supervisamos la conexión en tiempo real para detectar y resolver
-                incidencias antes de que te afecten.
+                {t(
+                  "Supervisamos la conexión en tiempo real para detectar y resolver incidencias antes de que te afecten.",
+                )}
               </p>
             </div>
             <div className="cap rv">
               <span className="num">04</span>
-              <h3>Instalación profesional</h3>
+              <h3>{t("Instalación profesional")}</h3>
               <p>
-                ONU Bridge, fibra fusionada, roseta y patchcord: mínima pérdida
-                de señal y lista para escalar.
+                {t(
+                  "ONU Bridge, fibra fusionada, roseta y patchcord: mínima pérdida de señal y lista para escalar.",
+                )}
               </p>
             </div>
             <div className="cap rv" style={{ "--d": ".1s" } as CSSProperties}>
               <span className="num">05</span>
-              <h3>SLA a medida</h3>
+              <h3>{t("SLA a medida")}</h3>
               <p>
-                Acuerdos de nivel de servicio adaptados a los objetivos de cada
-                empresa, con compensación por incumplimiento.
+                {t(
+                  "Acuerdos de nivel de servicio adaptados a los objetivos de cada empresa, con compensación por incumplimiento.",
+                )}
               </p>
             </div>
             <div className="cap rv" style={{ "--d": ".2s" } as CSSProperties}>
               <span className="num">06</span>
-              <h3>Facturación corporativa</h3>
+              <h3>{t("Facturación corporativa")}</h3>
               <p>
-                Facturación electrónica y condiciones comerciales ajustadas a tu
-                negocio.
+                {t(
+                  "Facturación electrónica y condiciones comerciales ajustadas a tu negocio.",
+                )}
               </p>
             </div>
           </div>
@@ -192,10 +213,10 @@ export default async function EmpresasPage() {
         <div className="wrap">
           <div className="cx-head">
             <div className="rv">
-              <span className="c-eye">Modalidades de servicio</span>
+              <span className="c-eye">{t("Modalidades de servicio")}</span>
               <h2 className="c-h2">
-                Elegí el nivel de servicio{" "}
-                <span>que tu operación necesita.</span>
+                {t("Elegí el nivel de servicio")}{" "}
+                <span>{t("que tu operación necesita.")}</span>
               </h2>
             </div>
             <div
@@ -212,60 +233,66 @@ export default async function EmpresasPage() {
                 50<small> Mbps</small>
               </div>
               <p className="ds">
-                Conectividad confiable para negocios en crecimiento.
+                {t("Conectividad confiable para negocios en crecimiento.")}
               </p>
               <ul>
                 <li>
-                  <span>Velocidad</span>Simétrica
+                  <span>{t("Velocidad")}</span>
+                  {t("Simétrica")}
                 </li>
                 <li>
-                  <span>Soporte</span>
-                  <b className="m-emp">Prioritario</b>
-                  <b className="m-ded">Dedicado 24/7</b>
+                  <span>{t("Soporte")}</span>
+                  <b className="m-emp">{t("Prioritario")}</b>
+                  <b className="m-ded">{t("Dedicado 24/7")}</b>
                 </li>
                 <li>
-                  <span>IP fija</span>Opcional
+                  <span>{t("IP fija")}</span>
+                  {t("Opcional")}
                 </li>
                 <li>
-                  <span>Ancho de banda</span>
-                  <b className="m-emp">Compartido</b>
-                  <b className="m-ded">Reservado</b>
+                  <span>{t("Ancho de banda")}</span>
+                  <b className="m-emp">{t("Compartido")}</b>
+                  <b className="m-ded">{t("Reservado")}</b>
                 </li>
               </ul>
               <a className="c-btn sec" href="#contacto-emp">
-                Solicitar propuesta
+                {t("Solicitar propuesta")}
               </a>
             </div>
             <div className="tier rec">
               <span className="lab">
-                Empresa Esencial <em>Recomendado</em>
+                Empresa Esencial <em>{t("Recomendado")}</em>
               </span>
               <div className="sp">
                 100<small> Mbps</small>
               </div>
               <p className="ds">
-                Rendimiento garantizado para oficinas y equipos exigentes.
+                {t(
+                  "Rendimiento garantizado para oficinas y equipos exigentes.",
+                )}
               </p>
               <ul>
                 <li>
-                  <span>Velocidad</span>Simétrica
+                  <span>{t("Velocidad")}</span>
+                  {t("Simétrica")}
                 </li>
                 <li>
-                  <span>Soporte</span>
-                  <b className="m-emp">Prioritario</b>
-                  <b className="m-ded">Dedicado 24/7</b>
+                  <span>{t("Soporte")}</span>
+                  <b className="m-emp">{t("Prioritario")}</b>
+                  <b className="m-ded">{t("Dedicado 24/7")}</b>
                 </li>
                 <li>
-                  <span>IP fija</span>Incluida
+                  <span>{t("IP fija")}</span>
+                  {t("Incluida")}
                 </li>
                 <li>
-                  <span>Ancho de banda</span>
-                  <b className="m-emp">Compartido</b>
-                  <b className="m-ded">Reservado</b>
+                  <span>{t("Ancho de banda")}</span>
+                  <b className="m-emp">{t("Compartido")}</b>
+                  <b className="m-ded">{t("Reservado")}</b>
                 </li>
               </ul>
               <a className="c-btn pri" href="#contacto-emp">
-                Solicitar propuesta
+                {t("Solicitar propuesta")}
               </a>
             </div>
             <div className="tier">
@@ -273,35 +300,40 @@ export default async function EmpresasPage() {
               <div className="sp">
                 300<small> Mbps</small>
               </div>
-              <p className="ds">Máxima capacidad para operaciones críticas.</p>
+              <p className="ds">
+                {t("Máxima capacidad para operaciones críticas.")}
+              </p>
               <ul>
                 <li>
-                  <span>Velocidad</span>Simétrica
+                  <span>{t("Velocidad")}</span>
+                  {t("Simétrica")}
                 </li>
                 <li>
-                  <span>Soporte</span>
-                  <b className="m-emp">Prioritario</b>
-                  <b className="m-ded">Dedicado 24/7</b>
+                  <span>{t("Soporte")}</span>
+                  <b className="m-emp">{t("Prioritario")}</b>
+                  <b className="m-ded">{t("Dedicado 24/7")}</b>
                 </li>
                 <li>
-                  <span>IP fija y WiFi 6</span>Incluidos
+                  <span>{t("IP fija y WiFi 6")}</span>
+                  {t("Incluidos")}
                 </li>
                 <li>
-                  <span>Ancho de banda</span>
-                  <b className="m-emp">Compartido</b>
-                  <b className="m-ded">Reservado + SLA</b>
+                  <span>{t("Ancho de banda")}</span>
+                  <b className="m-emp">{t("Compartido")}</b>
+                  <b className="m-ded">{t("Reservado + SLA")}</b>
                 </li>
               </ul>
               <a className="c-btn sec" href="#contacto-emp">
-                Solicitar propuesta
+                {t("Solicitar propuesta")}
               </a>
             </div>
             <div className="tier-medida">
               <div>
-                <h3>¿Necesitás un plan personalizado?</h3>
+                <h3>{t("¿Necesitás un plan personalizado?")}</h3>
                 <p>
-                  Contanos qué velocidad buscás, cuántas sedes tenés y cómo
-                  trabajás. Armamos una propuesta para tu empresa.
+                  {t(
+                    "Contanos qué velocidad buscás, cuántas sedes tenés y cómo trabajás. Armamos una propuesta para tu empresa.",
+                  )}
                 </p>
               </div>
               <BotonWhatsApp
@@ -309,13 +341,14 @@ export default async function EmpresasPage() {
                 mensaje="¡Hola! Quiero consultar por un plan de internet personalizado para mi empresa."
                 etiqueta="empresas_plan_personalizado"
               >
-                Consultar plan personalizado
+                {t("Consultar plan personalizado")}
               </BotonWhatsApp>
             </div>
           </div>
           <p className="c-note">
-            Propuesta a medida según dirección, modalidad y condiciones
-            comerciales.
+            {t(
+              "Propuesta a medida según dirección, modalidad y condiciones comerciales.",
+            )}
           </p>
         </div>
       </section>
@@ -323,31 +356,31 @@ export default async function EmpresasPage() {
       <section className="c-sec">
         <div className="wrap sla">
           <div>
-            <span className="c-eye rv">Nivel de servicio</span>
+            <span className="c-eye rv">{t("Nivel de servicio")}</span>
             <h2 className="c-h2 rv" style={{ "--d": ".1s" } as CSSProperties}>
-              Un servicio que se mide, <span>y se cumple.</span>
+              {t("Un servicio que se mide,")} <span>{t("y se cumple.")}</span>
             </h2>
             <table className="rv" style={{ "--d": ".2s" } as CSSProperties}>
               <tbody>
                 <tr>
-                  <td>Resolución de incidencias</td>
-                  <td>&lt; 24 h hábiles</td>
+                  <td>{t("Resolución de incidencias")}</td>
+                  <td>{t("< 24 h hábiles")}</td>
                 </tr>
                 <tr>
-                  <td>Monitoreo de la conexión</td>
-                  <td>Tiempo real, 24/7</td>
+                  <td>{t("Monitoreo de la conexión")}</td>
+                  <td>{t("Tiempo real, 24/7")}</td>
                 </tr>
                 <tr>
-                  <td>Canal de soporte</td>
-                  <td>Directo, con ejecutivo</td>
+                  <td>{t("Canal de soporte")}</td>
+                  <td>{t("Directo, con ejecutivo")}</td>
                 </tr>
                 <tr>
-                  <td>Compensación por incumplimiento</td>
-                  <td>Según SLA firmado</td>
+                  <td>{t("Compensación por incumplimiento")}</td>
+                  <td>{t("Según SLA firmado")}</td>
                 </tr>
                 <tr>
-                  <td>Seguimiento de cada caso</td>
-                  <td>Personalizado</td>
+                  <td>{t("Seguimiento de cada caso")}</td>
+                  <td>{t("Personalizado")}</td>
                 </tr>
               </tbody>
             </table>
@@ -364,50 +397,55 @@ export default async function EmpresasPage() {
         <div className="wrap">
           <div className="cx-head">
             <div className="rv">
-              <span className="c-eye">Cómo trabajamos</span>
+              <span className="c-eye">{t("Cómo trabajamos")}</span>
               <h2 className="c-h2">
-                De la primera reunión <span>a la operación.</span>
+                {t("De la primera reunión")} <span>{t("a la operación.")}</span>
               </h2>
             </div>
           </div>
           <div className="proc rv">
             <div className="pstep">
               <span className="num">01</span>
-              <h3>Relevamiento</h3>
+              <h3>{t("Relevamiento")}</h3>
               <p>
-                Visitamos el sitio y entendemos tu operación, sedes y
-                requerimientos.
+                {t(
+                  "Visitamos el sitio y entendemos tu operación, sedes y requerimientos.",
+                )}
               </p>
-              <span className="t">Semana 1</span>
+              <span className="t">{t("Semana 1")}</span>
             </div>
             <div className="pstep">
               <span className="num">02</span>
-              <h3>Propuesta</h3>
+              <h3>{t("Propuesta")}</h3>
               <p>
-                Modalidad, velocidad, SLA y condiciones comerciales, por
-                escrito.
+                {t(
+                  "Modalidad, velocidad, SLA y condiciones comerciales, por escrito.",
+                )}
               </p>
-              <span className="t">Semana 1</span>
+              <span className="t">{t("Semana 1")}</span>
             </div>
             <div className="pstep">
               <span className="num">03</span>
-              <h3>Instalación</h3>
+              <h3>{t("Instalación")}</h3>
               <p>
-                Equipamiento profesional y pruebas de rendimiento antes de
-                entregar.
+                {t(
+                  "Equipamiento profesional y pruebas de rendimiento antes de entregar.",
+                )}
               </p>
-              <span className="t">Semana 2</span>
+              <span className="t">{t("Semana 2")}</span>
             </div>
             <div className="pstep">
               <span className="num">04</span>
-              <h3>Acompañamiento</h3>
+              <h3>{t("Acompañamiento")}</h3>
               <p>
-                Ejecutivo asignado, monitoreo y revisión periódica del servicio.
+                {t(
+                  "Ejecutivo asignado, monitoreo y revisión periódica del servicio.",
+                )}
               </p>
-              <span className="t">Permanente</span>
+              <span className="t">{t("Permanente")}</span>
             </div>
           </div>
-          <p className="c-note">Los plazos son de ejemplo, a validar.</p>
+          <p className="c-note">{t("Los plazos son de ejemplo, a validar.")}</p>
         </div>
       </section>
 
@@ -415,19 +453,21 @@ export default async function EmpresasPage() {
         <div className="wrap">
           <div className="ev-row rv">
             <div className="big">
-              <span data-count="10000">10.000</span>
-              <small>personas conectadas a la vez</small>
+              <span data-count="10000">
+                {(10000).toLocaleString(LOCALES[idioma()])}
+              </span>
+              <small>{t("personas conectadas a la vez")}</small>
             </div>
             <div>
-              <h3>Conectividad para eventos</h3>
+              <h3>{t("Conectividad para eventos")}</h3>
               <p>
-                Festivales, ferias y congresos con puntos de acceso para alta
-                densidad, roaming fluido y red segmentada para prensa,
-                producción, organización y público.
+                {t(
+                  "Festivales, ferias y congresos con puntos de acceso para alta densidad, roaming fluido y red segmentada para prensa, producción, organización y público.",
+                )}
               </p>
             </div>
             <a className="c-btn sec" href="#contacto-emp">
-              Cotizar evento
+              {t("Cotizar evento")}
             </a>
           </div>
         </div>
@@ -437,60 +477,64 @@ export default async function EmpresasPage() {
         <div className="wrap">
           <div className="cx-head">
             <div className="rv">
-              <span className="c-eye">Preguntas frecuentes</span>
+              <span className="c-eye">{t("Preguntas frecuentes")}</span>
               <h2 className="c-h2">
-                Antes de la <span>propuesta.</span>
+                {t("Antes de la")} <span>{t("propuesta.")}</span>
               </h2>
             </div>
           </div>
           <div className="faq">
             <details className="faq-item rv">
               <summary>
-                ¿Qué diferencia hay entre la modalidad Empresa y Dedicado?
+                {t(
+                  "¿Qué diferencia hay entre la modalidad Empresa y Dedicado?",
+                )}
                 <span className="pm" />
               </summary>
               <div className="faq-body">
                 <p>
-                  En Empresa compartís la red con soporte prioritario. En
-                  Dedicado la capacidad está reservada solo para tu empresa, con
-                  SLA personalizado, monitoreo proactivo y ejecutivo asignado.
+                  {t(
+                    "En Empresa compartís la red con soporte prioritario. En Dedicado la capacidad está reservada solo para tu empresa, con SLA personalizado, monitoreo proactivo y ejecutivo asignado.",
+                  )}
                 </p>
               </div>
             </details>
             <details className="faq-item rv">
               <summary>
-                ¿Emiten factura A?
+                {t("¿Emiten factura A?")}
                 <span className="pm" />
               </summary>
               <div className="faq-body">
                 <p>
-                  Sí, con facturación electrónica y condiciones comerciales
-                  ajustadas a tu negocio.
+                  {t(
+                    "Sí, con facturación electrónica y condiciones comerciales ajustadas a tu negocio.",
+                  )}
                 </p>
               </div>
             </details>
             <details className="faq-item rv">
               <summary>
-                ¿Qué pasa si se interrumpe el servicio?
+                {t("¿Qué pasa si se interrumpe el servicio?")}
                 <span className="pm" />
               </summary>
               <div className="faq-body">
                 <p>
-                  Tenés canal directo con soporte y resolución en un máximo de
-                  24 horas hábiles. Con SLA firmado, el incumplimiento tiene
-                  compensación.
+                  {t(
+                    "Tenés canal directo con soporte y resolución en un máximo de 24 horas hábiles. Con SLA firmado, el incumplimiento tiene compensación.",
+                  )}
                 </p>
               </div>
             </details>
             <details className="faq-item rv">
               <summary>
-                ¿Pueden conectar varias sedes?
+                {t("¿Pueden conectar varias sedes?")}
                 <span className="pm" />
               </summary>
               <div className="faq-body">
                 <p>
-                  Sí. Lo incluimos en la propuesta según las direcciones de cada
-                  sede.
+                  {t(
+                    "Sí. Lo incluimos en la propuesta según las direcciones de cada sede.",
+                  )}
                 </p>
               </div>
             </details>
@@ -501,34 +545,35 @@ export default async function EmpresasPage() {
       <section className="c-sec" id="contacto-emp">
         <div className="wrap c-cta">
           <h2 className="rv">
-            Hablemos de la conectividad <span>de tu empresa.</span>
+            {t("Hablemos de la conectividad")}{" "}
+            <span>{t("de tu empresa.")}</span>
           </h2>
           <div className="exec rv" style={{ "--d": ".1s" } as CSSProperties}>
             <div className="who">
               <span className="av">DR</span>
               <span>
-                <b>Área comercial empresas</b>
-                <small>Lunes a viernes de 8:30 a 18:00</small>
+                <b>{t("Área comercial empresas")}</b>
+                <small>{t("Lunes a viernes de 8:30 a 18:00")}</small>
               </span>
             </div>
             <div className="ln">
-              <span>Teléfono / WhatsApp</span>
+              <span>{t("Teléfono / WhatsApp")}</span>
               <b>{contactos.comercial.numero}</b>
             </div>
             <div className="ln">
-              <span>Email</span>
+              <span>{t("Correo")}</span>
               <b>{contactos.emails.administracion}</b>
             </div>
             <div className="ln">
-              <span>Oficina</span>
-              <b>Quintana 1281, Perdriel</b>
+              <span>{t("Oficina")}</span>
+              <b>{t("Quintana 1281, Perdriel")}</b>
             </div>
             <BotonWhatsApp
               className="c-btn pri"
               mensaje="¡Hola! Me gustaría hablar con un asesor comercial."
               etiqueta="empresas_agendar_reunion"
             >
-              Agendar una reunión
+              {t("Agendar una reunión")}
             </BotonWhatsApp>
           </div>
         </div>

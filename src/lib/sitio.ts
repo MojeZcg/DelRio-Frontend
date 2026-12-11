@@ -1,3 +1,4 @@
+import { LOCALES, type Idioma } from "@/i18n/idiomas";
 import { contactos } from "@/lib/contacto";
 
 /** Enlace de WhatsApp al área comercial con el mensaje ya escrito. */
@@ -7,7 +8,11 @@ export const whatsapp = (mensaje: string) =>
 export const portalHref =
   "https://www.celeris.ar/portal/login?empresa=delrio-internet";
 
-export const pesos = (n: number) => `$${Math.round(n).toLocaleString("es-AR")}`;
+/** En español "$15.000"; en los otros idiomas se aclara que son pesos argentinos. */
+export const pesos = (n: number, lang: Idioma = "es") => {
+  const valor = Math.round(n).toLocaleString(LOCALES[lang]);
+  return { es: `$${valor}`, en: `ARS ${valor}`, de: `${valor} ARS` }[lang];
+};
 
 export type Plan = {
   nombre: string;

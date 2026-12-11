@@ -1,14 +1,14 @@
+import { enlace, t } from "@/i18n/servidor";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BotonWhatsApp } from "@/components/sitio/BotonWhatsApp";
 import { Cabecera } from "@/components/sitio/secciones";
+import type { Clave } from "@/i18n/textos";
 import { contactos } from "@/lib/contacto";
 
-export const metadata: Metadata = {
-  title: "DelRio Internet | Página no encontrada",
-};
+export const metadata: Metadata = { title: "DelRio Internet | 404" };
 
-const DESTINOS = [
+const DESTINOS: { href: string; titulo: Clave; detalle: Clave }[] = [
   {
     href: "/hogar",
     titulo: "Internet hogar",
@@ -35,20 +35,20 @@ export default function NotFound() {
     <div className="v4 con">
       <main>
         <Cabecera momento="noche">
-          <h1>No encontramos esa página</h1>
+          <h1>{t("No encontramos esa página")}</h1>
           <p>
-            Puede que el enlace haya cambiado. Elegí adónde seguir,{" "}
-            <Link href="/" className="underline">
-              volvé al inicio
+            {t("Puede que el enlace haya cambiado. Elegí adónde seguir,")}{" "}
+            <Link href={enlace("/")} className="underline">
+              {t("volvé al inicio")}
             </Link>{" "}
-            o{" "}
+            {t("o")}{" "}
             <BotonWhatsApp
               href={href}
               area="soporte"
               etiqueta="404_reportar_enlace"
               className="underline"
             >
-              escribinos
+              {t("escribinos")}
             </BotonWhatsApp>
             .
           </p>
@@ -58,10 +58,10 @@ export default function NotFound() {
             <ul>
               {DESTINOS.map((d) => (
                 <li key={d.href}>
-                  <Link href={d.href}>
-                    <h2>{d.titulo}</h2>
-                    <p>{d.detalle}</p>
-                    <span>Ir a {d.titulo}</span>
+                  <Link href={enlace(d.href)}>
+                    <h2>{t(d.titulo)}</h2>
+                    <p>{t(d.detalle)}</p>
+                    <span>{t("Ir a {lugar}", { lugar: t(d.titulo) })}</span>
                   </Link>
                 </li>
               ))}

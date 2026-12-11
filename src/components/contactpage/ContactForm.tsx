@@ -1,17 +1,19 @@
 "use client";
 
+import { useIdioma } from "@/i18n/cliente";
 import { useState, type FormEvent } from "react";
 import { trackContactClick } from "@/components/analytics/TrackedContactLink";
 import { whatsapp } from "@/lib/sitio";
 
 /** Arma el mensaje y abre WhatsApp con el área comercial. */
 export default function ContactForm() {
+  const { t } = useIdioma();
   const [estado, setEstado] = useState("");
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
-    setEstado("Abrimos WhatsApp con tu mensaje listo para enviar.");
+    setEstado(t("Abrimos WhatsApp con tu mensaje listo para enviar."));
     trackContactClick({
       contactType: "whatsapp",
       contactArea: "comercial",
@@ -28,8 +30,8 @@ export default function ContactForm() {
 
   return (
     <form className="form-card" onSubmit={handleSubmit}>
-      <h2>Dejanos tu mensaje</h2>
-      <p>Completá el formulario para una atención más personalizada.</p>
+      <h2>{t("Dejanos tu mensaje")}</h2>
+      <p>{t("Completá el formulario para una atención más personalizada.")}</p>
       <div className="fld">
         <input
           id="nombre"
@@ -38,7 +40,7 @@ export default function ContactForm() {
           placeholder=" "
           required
         />
-        <label htmlFor="nombre">Nombre</label>
+        <label htmlFor="nombre">{t("Nombre")}</label>
       </div>
       <div className="fld">
         <input
@@ -49,14 +51,14 @@ export default function ContactForm() {
           placeholder=" "
           required
         />
-        <label htmlFor="email">Correo electrónico</label>
+        <label htmlFor="email">{t("Correo electrónico")}</label>
       </div>
       <div className="fld">
         <textarea id="mensaje" name="mensaje" placeholder=" " required />
-        <label htmlFor="mensaje">Contanos cómo podemos ayudarte</label>
+        <label htmlFor="mensaje">{t("Contanos cómo podemos ayudarte")}</label>
       </div>
       <button className="btn" type="submit">
-        Enviar por WhatsApp
+        {t("Enviar por WhatsApp")}
       </button>
       <p className="aviso" role="status">
         {estado}
