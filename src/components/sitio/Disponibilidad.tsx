@@ -47,3 +47,30 @@ export default function Disponibilidad({ datos }: { datos: Datos }) {
     </div>
   );
 }
+
+/** Lo que se ve mientras no hay una medición: el objetivo, sin simular días. */
+export function DisponibilidadObjetivo() {
+  return (
+    <div className="uptime rv" style={{ "--d": ".2s" } as CSSProperties}>
+      <div className="top">
+        <span>Disponibilidad objetivo</span>
+        <b>99,7%</b>
+      </div>
+      <div className="umeta">
+        <i />
+      </div>
+      <div className="rowk">
+        <span>Equivale por mes a</span>
+        <b>Hasta 2 h 10 min sin servicio</b>
+      </div>
+      <div className="rowk">
+        <span>Monitoreo</span>
+        <b>Todos los días, las 24 horas</b>
+      </div>
+      <p className="uptime-n">
+        Es el nivel que buscamos para cada conexión. El valor comprometido se
+        define en el contrato.
+      </p>
+    </div>
+  );
+}

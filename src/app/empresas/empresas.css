@@ -1258,7 +1258,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 64px;
-    align-items: start;
+    align-items: center;
   }
   :where(.corp) .sla table {
     width: 100%;
@@ -1295,6 +1295,24 @@
   }
   .corp .ubars i.warn {
     background: #d8a64a;
+  }
+  .corp .umeta {
+    height: 10px;
+    margin-bottom: 16px;
+    border-radius: 2px;
+    background: #d8a64a;
+    overflow: hidden;
+  }
+  .corp .umeta i {
+    display: block;
+    height: 100%;
+    width: 99.7%;
+    background: rgba(236, 238, 245, 0.82);
+    transform-origin: left;
+    transition: transform 1.4s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .corp.anima .uptime:not(.in) .umeta i {
+    transform: scaleX(0);
   }
   .corp .uptime .rowk {
     border-top-color: var(--hair);

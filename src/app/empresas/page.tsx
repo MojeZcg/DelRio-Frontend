@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 import { BotonWhatsApp } from "@/components/sitio/BotonWhatsApp";
-import Disponibilidad from "@/components/sitio/Disponibilidad";
+import Disponibilidad, {
+  DisponibilidadObjetivo,
+} from "@/components/sitio/Disponibilidad";
 import EmpresasEfectos from "@/components/sitio/EmpresasEfectos";
 import Modalidad from "@/components/sitio/Modalidad";
 import { Logos } from "@/components/sitio/secciones";
@@ -33,7 +35,10 @@ export const metadata = {
 export default async function EmpresasPage() {
   const datos = (await leerEstado(600))?.disponibilidad;
   // Con pocos días medidos el número no dice nada.
-  const medida = datos && datos.dias.length >= 30 ? datos : null;
+  const medida =
+    datos && datos.porcentaje !== null && datos.dias.length >= 30
+      ? datos
+      : null;
 
   return (
     <main className="corp">
@@ -343,7 +348,11 @@ export default async function EmpresasPage() {
               </tbody>
             </table>
           </div>
-          {medida && <Disponibilidad datos={medida} />}
+          {medida ? (
+            <Disponibilidad datos={medida} />
+          ) : (
+            <DisponibilidadObjetivo />
+          )}
         </div>
       </section>
 
