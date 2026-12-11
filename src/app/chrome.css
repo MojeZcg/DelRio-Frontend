@@ -28,7 +28,7 @@
 .nb-avance {
   position: absolute;
   inset: 0 0 auto;
-  height: 4px;
+  height: 2px;
   transform: scaleX(0);
   transform-origin: left;
   background: #fff;
