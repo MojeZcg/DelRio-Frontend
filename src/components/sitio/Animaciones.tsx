@@ -210,21 +210,22 @@ export default function Animaciones() {
             },
           });
         // Red interna: el hilo recorre la casa y prende cada ambiente.
-        if ($(".plano")) {
+        const plano = $(".plano");
+        if (plano) {
           const cuartos = $$(".cuarto"),
             bocas = $$(".boca"),
-            hilo = document.querySelector<SVGPathElement>(".tendido")!;
+            hilo = plano.querySelector<SVGPathElement>(".tendido")!;
           const momentos = [0.21, 0.385, 0.52, 0.695, 0.86, 0.985];
           const pintar = (p: number) => {
             // Directo: GSAP redondea los píxeles y acá el cable entero mide 1.
             hilo.style.strokeDashoffset = `${1 - p}`;
-            $(".plano")!.classList.toggle("listo", p >= 0.985);
+            plano.classList.toggle("listo", p >= 0.985);
             momentos.forEach((m, i) => {
               cuartos[i].classList.toggle("on", p >= m);
               bocas[i].classList.toggle("on", p >= m);
             });
           };
-          $(".plano")!.classList.add("vivo");
+          plano.classList.add("vivo");
           pintar(0);
           const avance = { p: 0 };
           gsap.to(avance, {
