@@ -279,7 +279,7 @@ export const servidor: Record<keyof typeof en.servidor, string> = {
   "Medios de pago y recibos": "Zahlungsarten und Quittungen",
   "Cambiar la clave del WiFi": "WLAN-Passwort ändern",
   "Paso a paso, desde el celular": "Schritt für Schritt, am Handy",
-  "Internet lento o cortado": "Langsames oder kein Internet",
+  "Mi servicio presenta inconvenientes": "Probleme mit meinem Anschluss",
   "Qué revisar antes de llamar": "Was du vor dem Anruf prüfen kannst",
   "Hablar con soporte": "Support kontaktieren",
   "Una familia mirando una película en el living":

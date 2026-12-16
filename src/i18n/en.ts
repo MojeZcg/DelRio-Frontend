@@ -276,7 +276,7 @@ export const servidor = {
   "Medios de pago y recibos": "Payment methods and receipts",
   "Cambiar la clave del WiFi": "Change your WiFi password",
   "Paso a paso, desde el celular": "Step by step, from your phone",
-  "Internet lento o cortado": "Slow or no internet",
+  "Mi servicio presenta inconvenientes": "I'm having trouble with my service",
   "Qué revisar antes de llamar": "What to check before you call",
   "Hablar con soporte": "Talk to support",
   "Una familia mirando una película en el living":

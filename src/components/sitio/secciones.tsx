@@ -470,7 +470,7 @@ export function YaSosCliente() {
           </li>
           <li>
             <Link href={enlace("/ayuda")}>
-              <b>{t("Internet lento o cortado")}</b>
+              <b>{t("Mi servicio presenta inconvenientes")}</b>
               <span>{t("Qué revisar antes de llamar")}</span>
             </Link>
           </li>
