@@ -38,7 +38,7 @@ export const planesDeReserva: Plan[] = [
     color: "#1661ec",
   },
   {
-    nombre: "Estándar",
+    nombre: "Standard",
     megas: 300,
     precio: 33100,
     sinImpuestos: 27355,

@@ -20,12 +20,11 @@ const SOBRA = /\b(plan|ftth|residencial|hogar|internet|fibra)\b/gi;
 /** La velocidad va aparte: "(100Mb)", "300 megas". */
 const VELOCIDAD = /\(?\s*\d+\s*(mb|mbps|megas?)\b\s*\)?/gi;
 
-/** "FTTH Standard (300Mb)" es, para el sitio, "Estándar". */
+/** "FTTH Standard (300Mb)" es, para el sitio, "Standard". */
 const nombreVisible = (nombre: string) =>
   nombre
     .replace(VELOCIDAD, " ")
     .replace(SOBRA, " ")
-    .replace(/\bstandard\b/i, "Estándar")
     .replace(/\belite\b/i, "Élite")
     .replace(/\s+/g, " ")
     .trim() || nombre;
