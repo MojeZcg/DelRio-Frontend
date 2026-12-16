@@ -336,7 +336,6 @@ export function EmpresasInicio() {
               nombres={[
                 "ypf",
                 "hormiserv",
-                "solnet",
                 "tapaus",
                 "matervini",
                 "maxiconsumo",

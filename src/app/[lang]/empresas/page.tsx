@@ -115,7 +115,6 @@ export default async function EmpresasPage({ params }: ParamsIdioma) {
                 "holcim",
                 "ypf",
                 "chandon",
-                "solnet",
                 "casarena",
                 "tuboscope",
                 "himan",

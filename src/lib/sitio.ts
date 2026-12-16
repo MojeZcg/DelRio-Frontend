@@ -83,7 +83,6 @@ export type DatosGoogle = {
 /** Logos de clientes ya recortados: nombre → ancho y alto del archivo, y su sitio. */
 export const logos: Record<string, [string, number, number, string]> = {
   ypf: ["YPF", 336, 84, "https://www.ypf.com/"],
-  solnet: ["Solnet", 336, 84, "https://solnet.net/"],
   holcim: ["Holcim", 336, 78, "https://www.holcim.com.ar/"],
   chandon: ["Chandon", 336, 68, "https://www.chandon.com.ar/"],
   casarena: ["Casarena", 336, 110, "https://www.casarena.com/"],
