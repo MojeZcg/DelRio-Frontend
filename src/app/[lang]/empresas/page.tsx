@@ -81,7 +81,7 @@ export default async function EmpresasPage({ params }: ParamsIdioma) {
               <span>
                 {t("disponibilidad del servicio")}{" "}
                 <Aclaracion id="aclara-kpi">
-                  {t("Depende de lo negociado y contratado por cada empresa.")}
+                  {t("De acuerdo a las condiciones de servicio contratadas.")}
                 </Aclaracion>
               </span>
             </div>

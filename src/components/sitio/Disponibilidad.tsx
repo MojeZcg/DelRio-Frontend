@@ -62,7 +62,7 @@ export function DisponibilidadObjetivo() {
         <span>
           {t("Disponibilidad del servicio")}{" "}
           <Aclaracion id="aclara-sla">
-            {t("Depende de lo negociado y contratado por cada empresa.")}
+            {t("De acuerdo a las condiciones de servicio contratadas.")}
           </Aclaracion>
         </span>
         <b>99{t(",7%")}</b>

@@ -350,8 +350,8 @@ export const servidor = {
   "Ver modalidades": "See options",
   ",7%": ".7%",
   "disponibilidad del servicio": "service availability",
-  "Depende de lo negociado y contratado por cada empresa.":
-    "Depends on what each company negotiates and contracts.",
+  "De acuerdo a las condiciones de servicio contratadas.":
+    "According to the service conditions contracted.",
   "Más información": "More information",
   "resolución de incidencias, en horario hábil":
     "incident resolution, business hours",

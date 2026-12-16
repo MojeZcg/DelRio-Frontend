@@ -352,8 +352,8 @@ export const servidor: Record<keyof typeof en.servidor, string> = {
   "Ver modalidades": "Zu den Angeboten",
   ",7%": ",7 %",
   "disponibilidad del servicio": "Verfügbarkeit",
-  "Depende de lo negociado y contratado por cada empresa.":
-    "Hängt davon ab, was das jeweilige Unternehmen vereinbart und bucht.",
+  "De acuerdo a las condiciones de servicio contratadas.":
+    "Gemäß den gebuchten Servicebedingungen.",
   "Más información": "Mehr Informationen",
   "resolución de incidencias, en horario hábil":
     "Störungsbehebung in Geschäftszeiten",
