@@ -8,7 +8,7 @@ export const whatsapp = (mensaje: string) =>
 export const portalHref =
   "https://www.celeris.ar/portal/login?empresa=delrio-internet";
 
-/** En español "$15.000"; en los otros idiomas se aclara que son pesos argentinos. */
+/** En español "$25.000"; en los otros idiomas se aclara que son pesos argentinos. */
 export const pesos = (n: number, lang: Idioma = "es") => {
   const valor = Math.round(n).toLocaleString(LOCALES[lang]);
   return { es: `$${valor}`, en: `ARS ${valor}`, de: `${valor} ARS` }[lang];
@@ -26,22 +26,22 @@ export type Plan = {
   recomendado?: boolean;
 };
 
-/** Los que se muestran si Celeris no publica los suyos. */
+/** Copia de lo publicado en Celeris (12/2026), por si no responde. */
 export const planesDeReserva: Plan[] = [
   {
-    nombre: "Estándar",
+    nombre: "Esencial",
     megas: 100,
-    precio: 15000,
-    sinImpuestos: 12397,
+    precio: 25000,
+    sinImpuestos: 20661,
     descripcion: "Velocidad para navegación, redes sociales y uso básico.",
     para: "Una o dos personas: redes, videos y clases.",
     color: "#1661ec",
   },
   {
-    nombre: "Esencial",
+    nombre: "Estándar",
     megas: 300,
-    precio: 20000,
-    sinImpuestos: 16529,
+    precio: 33100,
+    sinImpuestos: 27355,
     descripcion: "Equilibrio perfecto para hogares con múltiples dispositivos.",
     para: "La familia entera conectada a la vez, con streaming.",
     color: "#323dd8",
@@ -50,8 +50,8 @@ export const planesDeReserva: Plan[] = [
   {
     nombre: "Élite",
     megas: 500,
-    precio: 30000,
-    sinImpuestos: 24793,
+    precio: 39400,
+    sinImpuestos: 32562,
     descripcion: "Velocidad máxima para streaming, gaming y trabajo remoto.",
     para: "Casas grandes, juegos en línea y trabajo remoto.",
     color: "#24228f",

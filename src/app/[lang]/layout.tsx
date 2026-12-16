@@ -12,9 +12,9 @@ import Adicionales from "@/components/layout/Adicionales";
 const getMonserrat = Montserrat({
   variable: "--font-monserrat",
   subsets: ["latin"],
-  // "optional" evita el re-paint del swap de fuente, que retrasaba el LCP:
-  // si la fuente no llega a tiempo se usa el fallback ajustado y no se cambia.
-  display: "optional",
+  // Con "optional", en la primera visita o con conexión lenta la página entera
+  // quedaba en Arial. Mientras llega se usa una letra de medidas equivalentes.
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -69,8 +69,8 @@ export default async function RootLayout({
   const lang = await fijarIdioma(params);
 
   return (
-    <html lang={LOCALES[lang]}>
-      <body className={`${getMonserrat.variable} antialiased`}>
+    <html lang={LOCALES[lang]} className={getMonserrat.variable}>
+      <body className="antialiased">
         <ProveedorIdioma lang={lang} textos={textosCliente[lang]}>
           <Navbar />
           {children}

@@ -911,3 +911,37 @@
     line-height: 1.55;
   }
 }
+
+/* ---- tarjetas de planes: todas iguales y con sus partes alineadas ---- */
+.v4 main .pk.rec .pk-t {
+  padding: 30px 30px 84px;
+}
+.v4 main .rec .pk-mb b {
+  font-size: 84px;
+}
+.v4 main .pk-t > p:last-child {
+  min-height: 3lh;
+}
+@media (min-width: 821px) {
+  .v4 main #plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    row-gap: 0;
+  }
+  .v4 main #plans.otros .pk {
+    margin-bottom: 24px;
+  }
+  .v4 main #plans .pk {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 0;
+  }
+  .v4 main .pk-b {
+    display: flex;
+    flex-direction: column;
+  }
+  .v4 main .pk-b .btn {
+    margin-top: auto;
+  }
+}

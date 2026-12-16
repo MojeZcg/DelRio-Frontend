@@ -15,25 +15,20 @@ type PlanCeleris = {
 
 const COLORES = ["#1661ec", "#323dd8", "#24228f"];
 
-const SOBRAN = new Set([
-  "plan",
-  "ftth",
-  "residencial",
-  "hogar",
-  "internet",
-  "fibra",
-]);
+/** Palabras del catálogo interno que no le dicen nada a quien visita el sitio. */
+const SOBRA = /\b(plan|ftth|residencial|hogar|internet|fibra)\b/gi;
+/** La velocidad va aparte: "(100Mb)", "300 megas". */
+const VELOCIDAD = /\(?\s*\d+\s*(mb|mbps|megas?)\b\s*\)?/gi;
 
-/** "FTTH Residencial Esencial" y "Plan Esencial" son, para el sitio, "esencial". */
-const clave = (nombre: string) =>
+/** "FTTH Standard (300Mb)" es, para el sitio, "Estándar". */
+const nombreVisible = (nombre: string) =>
   nombre
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase()
-    .replace("standard", "estandar")
-    .split(/[^a-z0-9]+/)
-    .filter((p) => p && !SOBRAN.has(p))
-    .join(" ");
+    .replace(VELOCIDAD, " ")
+    .replace(SOBRA, " ")
+    .replace(/\bstandard\b/i, "Estándar")
+    .replace(/\belite\b/i, "Élite")
+    .replace(/\s+/g, " ")
+    .trim() || nombre;
 
 /**
  * Planes hogareños publicados en Celeris: de ahí salen nombre, velocidad y
@@ -48,11 +43,10 @@ async function publicados(): Promise<Plan[]> {
   if (!hogar?.length) return planesDeReserva;
 
   return hogar.map((p, i) => {
-    const base = planesDeReserva.find(
-      (r) => clave(r.nombre) === clave(p.nombre),
-    );
+    // Por velocidad y no por nombre: los textos hablan de para qué alcanza.
+    const base = planesDeReserva.find((r) => r.megas === p.megas);
     return {
-      nombre: base?.nombre ?? p.nombre.replace(/^plan\s+/i, ""),
+      nombre: nombreVisible(p.nombre),
       megas: p.megas,
       precio: p.precio,
       sinImpuestos: p.precio_sin_impuestos,

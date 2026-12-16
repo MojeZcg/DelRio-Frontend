@@ -58,9 +58,8 @@ export default function Planes({ planes }: { planes: Plan[] }) {
             >
               <div className="pk-t">
                 <h3>
-                  {t("Plan {nombre}", {
-                    nombre: `${p.nombre}${full ? " Full" : ""}`,
-                  })}
+                  {p.nombre}
+                  {full && " Full"}
                 </h3>
                 {p.recomendado && <em>{t("Recomendado")}</em>}
                 <p className="pk-mb">
