@@ -47,13 +47,47 @@ const contentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.0.128"],
-  experimental: {
-    // Inlinea el CSS en el HTML: elimina el request render-blocking
-    // de la cadena crítica y mejora FCP/LCP.
-    inlineCss: true,
+  // Las páginas viven en app/[lang]. El español no lleva prefijo: "/ayuda" se
+  // resuelve como "/es/ayuda" sin que cambie la dirección.
+  async redirects() {
+    return [
+      { source: "/es", destination: "/", permanent: true },
+      { source: "/es/:path*", destination: "/:path*", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return [
+      // Vercel no traduce los pedidos de datos de "/": sin esto, volver al inicio
+      // desde otra página la recargaba entera.
+      ...(process.env.VERCEL
+        ? [
+            {
+              source: "/",
+              has: [{ type: "header" as const, key: "rsc", value: "1" }],
+              missing: [
+                {
+                  type: "header" as const,
+                  key: "next-router-segment-prefetch",
+                },
+              ],
+              destination: "/es.rsc",
+            },
+          ]
+        : []),
+      { source: "/", destination: "/es" },
+      {
+        source: "/:path((?!(?:es|en|de)(?:/|$)|api/|_next/|_vercel/).*)",
+        destination: "/es/:path",
+      },
+    ];
   },
   async headers() {
     const headers = [...securityHeaders];
+
+    // La vista previa del rediseño no se indexa; el sitio real, sí.
+    if (process.env.NEXT_PUBLIC_VISTA_PREVIA) {
+      headers.push({ key: "X-Robots-Tag", value: "noindex, nofollow" });
+    }
 
     if (process.env.NODE_ENV === "production") {
       headers.push({

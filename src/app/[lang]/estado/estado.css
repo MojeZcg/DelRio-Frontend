@@ -1,0 +1,149 @@
+@layer diseno {
+  .est {
+    background: #fff;
+    color: #141738;
+  }
+  .est header {
+    background: #0b1f5c;
+    color: #fff;
+    padding: 150px 0 64px;
+  }
+  .est header.operativo {
+    background: #0a6b50;
+  }
+  .est header.interrupcion {
+    background: #9c2419;
+  }
+  .est header.degradacion {
+    background: #7a4c00;
+  }
+  .est header p {
+    font-weight: 600;
+    opacity: 0.85;
+    margin-bottom: 10px;
+  }
+  .est header h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    max-width: 18ch;
+  }
+  .est .cuerpo {
+    max-width: 860px;
+    padding-block: 64px 96px;
+    display: grid;
+    gap: 56px;
+  }
+  .est .cuerpo section {
+    padding: 0;
+  }
+  .est h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .est ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .est .inc {
+    padding: 24px 0;
+    border-top: 1px solid #dfe3ee;
+  }
+  .est .inc-t {
+    font-size: 14px;
+    font-weight: 600;
+    color: #56607d;
+  }
+  .est .inc.en_curso .inc-t {
+    color: #9c2419;
+  }
+  .est .inc h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 4px 0 6px;
+  }
+  .est .inc-m {
+    white-space: pre-line;
+    max-width: 65ch;
+  }
+  .v4.est main dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 36px;
+    margin-top: 14px;
+  }
+  .est dt {
+    font-size: 13px;
+    color: #56607d;
+  }
+  .est dd {
+    margin: 0;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .v4.est .uptime {
+    opacity: 1;
+    transform: none;
+  }
+  .est .uptime .top,
+  .est .uptime .leg,
+  .est .uptime .rowk {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+  }
+  .est .uptime .top span {
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .est .uptime .top b {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .est .ubars {
+    display: flex;
+    gap: 3px;
+    height: 44px;
+    margin: 14px 0 8px;
+  }
+  .est .ubars i {
+    flex: 1;
+    border-radius: 2px;
+    background: #13a37a;
+  }
+  .est .ubars i.warn {
+    background: #d98a00;
+  }
+  .est .uptime .leg,
+  .est .uptime-n {
+    font-size: 13px;
+    color: #56607d;
+  }
+  .est .uptime .rowk {
+    padding: 12px 0;
+    border-top: 1px solid #dfe3ee;
+  }
+  .est .uptime .rowk b {
+    white-space: nowrap;
+  }
+  .est .uptime .leg {
+    margin-bottom: 18px;
+  }
+  .est .uptime-n {
+    margin-top: 8px;
+  }
+  .est-ayuda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #dfe3ee;
+    padding-top: 28px;
+  }
+}

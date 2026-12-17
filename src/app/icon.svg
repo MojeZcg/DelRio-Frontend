@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" role="img" aria-label="DelRio Internet">
+  <title>DelRio Internet</title>
+  <defs>
+    <linearGradient id="dri-p12" gradientUnits="userSpaceOnUse" x1="101.4" y1="201.35" x2="276.4" y2="15.35">
+      <stop offset="0.16" stop-color="#fcd204"/>
+      <stop offset="0.24" stop-color="#f3d30a"/>
+      <stop offset="0.32" stop-color="#e4d40e"/>
+      <stop offset="0.45" stop-color="#bfd237"/>
+      <stop offset="0.55" stop-color="#a9d149"/>
+      <stop offset="0.64" stop-color="#8ed156"/>
+      <stop offset="0.73" stop-color="#6cd46c"/>
+      <stop offset="0.83" stop-color="#46d58a"/>
+      <stop offset="0.91" stop-color="#22d5a4"/>
+    </linearGradient>
+    <linearGradient id="dri-p61" gradientUnits="userSpaceOnUse" x1="283.4" y1="41.35" x2="151.4" y2="255.35">
+      <stop offset="0.04" stop-color="#22d5a4"/>
+      <stop offset="0.09" stop-color="#04cfc3"/>
+      <stop offset="0.18" stop-color="#09c4ca"/>
+      <stop offset="0.27" stop-color="#10b7d4"/>
+      <stop offset="0.36" stop-color="#16acde"/>
+      <stop offset="0.45" stop-color="#1aa1e7"/>
+      <stop offset="0.55" stop-color="#1b99f2"/>
+      <stop offset="0.64" stop-color="#1f93fb"/>
+      <stop offset="0.8" stop-color="#1f92fd"/>
+    </linearGradient>
+    <linearGradient id="dri-p34" gradientUnits="userSpaceOnUse" x1="273.4" y1="199.35" x2="175.4" y2="412.35">
+      <stop offset="0.17" stop-color="#fcae1f"/>
+      <stop offset="0.45" stop-color="#fcb02a"/>
+      <stop offset="0.55" stop-color="#fca92d"/>
+      <stop offset="0.68" stop-color="#fea32d"/>
+      <stop offset="0.8" stop-color="#fe9e2e"/>
+      <stop offset="0.91" stop-color="#ff9638"/>
+      <stop offset="0.97" stop-color="#ff943c"/>
+    </linearGradient>
+    <linearGradient id="dri-p23" gradientUnits="userSpaceOnUse" x1="88.4" y1="203.35" x2="284.4" y2="203.35">
+      <stop offset="0.12" stop-color="#fcd204"/>
+      <stop offset="0.4" stop-color="#fbcb04"/>
+      <stop offset="0.7" stop-color="#febc12"/>
+      <stop offset="0.95" stop-color="#fcae1f"/>
+    </linearGradient>
+    <linearGradient id="dri-p45" gradientUnits="userSpaceOnUse" x1="173.4" y1="415.35" x2="349.4" y2="261.35">
+      <stop offset="0.1" stop-color="#ff943c"/>
+      <stop offset="0.2" stop-color="#fc8c4b"/>
+      <stop offset="0.3" stop-color="#fa8159"/>
+      <stop offset="0.41" stop-color="#fd726d"/>
+      <stop offset="0.52" stop-color="#fe6783"/>
+      <stop offset="0.64" stop-color="#fe5c95"/>
+      <stop offset="0.73" stop-color="#fc51aa"/>
+      <stop offset="0.8" stop-color="#fd43ba"/>
+      <stop offset="0.86" stop-color="#fd3bc1"/>
+    </linearGradient>
+    <linearGradient id="dri-p56" gradientUnits="userSpaceOnUse" x1="147.4" y1="252.35" x2="347.4" y2="288.35">
+      <stop offset="0.07" stop-color="#1f92fd"/>
+      <stop offset="0.14" stop-color="#288efb"/>
+      <stop offset="0.23" stop-color="#4385f5"/>
+      <stop offset="0.32" stop-color="#5d7bef"/>
+      <stop offset="0.41" stop-color="#776feb"/>
+      <stop offset="0.5" stop-color="#8b67e8"/>
+      <stop offset="0.59" stop-color="#a95ddf"/>
+      <stop offset="0.68" stop-color="#c551d7"/>
+      <stop offset="0.77" stop-color="#e148c8"/>
+      <stop offset="0.84" stop-color="#f541c3"/>
+      <stop offset="0.9" stop-color="#fd3bc1"/>
+    </linearGradient>
+  </defs>
+  <g id="dri-isotipo">
+    <path fill="url(#dri-p12)" d="M293.62 52.94C303.05 38.1 301.03 23.5 285.57 12.08C272.34 2.31 254.79 2.51 242.37 15.77L104.93 162.54C92.56 175.75 84.52 182.81 90.63 199.21C94.89 210.67 108.76 221.25 119.32 221.25L127.18 185.45C125.6 185.45 124.63 184.08 124.4 182.35C124.17 180.61 124.67 178.51 126.05 177.04L245.84 49.12C254.2 40.2 257.57 35.5 263.68 39.2C268.84 42.32 267.34 46.6 261.77 55.36Z"/>
+    <path fill="url(#dri-p61)" d="M285.57 12.08C301.03 23.5 303.05 38.1 293.62 52.94L193.01 211.35L162.7 211.35L261.77 55.36C267.34 46.6 268.84 42.32 263.68 39.2ZM199.46 199.35L176.39 240.61C175.8 241.65 175.76 242.86 176.25 243.81C176.75 244.76 177.78 245.45 179.35 245.45L173.4 279.25C158.4 279.25 144.7 263.35 144.7 249.15C144.7 243.85 147.3 239.45 150.4 234.25L169.93 199.35Z"/>
+    <path fill="url(#dri-p34)" d="M264.34 255.35L188.69 392.39C184.37 400.21 181.08 405.2 185.27 408.19C189.99 411.54 193.28 407.82 199.55 401.52L226.21 414.89C210.63 430.55 188.14 442.46 169.69 429.16C155.11 418.65 155.01 403.48 164.07 387.07L236.79 255.35Z"/>
+    <path fill="url(#dri-p23)" d="M90.63 199.21C94.89 210.67 108.76 221.25 119.32 221.25L245.03 221.25C247.55 221.25 249.33 221.96 250.18 223.26C251.03 224.57 250.95 226.47 249.75 228.85L232.88 262.35L260.45 262.35L280.57 222.39C285.71 212.18 285.4 205.03 280.37 196.23C276.78 189.96 270.21 185.45 262.31 185.45L127.18 185.45C125.6 185.45 124.63 184.08 124.4 182.35Z"/>
+    <path fill="url(#dri-p45)" d="M169.69 429.16C188.14 442.46 210.63 430.55 226.21 414.89L329.3 311.35C339.4 301.25 351.7 286.35 351.7 275.85C351.7 263.35 339.4 245.45 324.9 245.45L309.8 279.25C313.93 279.25 315.27 280.78 315.15 282.73C315.04 284.67 313.47 287.04 311.79 288.72L199.55 401.52C193.28 407.82 189.99 411.54 185.27 408.19Z"/>
+    <path fill="url(#dri-p56)" d="M351.7 275.85C351.7 263.35 339.4 245.45 324.9 245.45L179.35 245.45C177.78 245.45 176.75 244.76 176.25 243.81C175.76 242.86 175.8 241.65 176.39 240.61L150.4 234.25C147.3 239.45 144.7 243.85 144.7 249.15C144.7 263.35 158.4 279.25 173.4 279.25L309.8 279.25C313.93 279.25 315.27 280.78 315.15 282.73Z"/>
+  </g>
+</svg>
