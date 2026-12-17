@@ -948,3 +948,14 @@
     margin-top: auto;
   }
 }
+
+/* ---- direcciones de ejemplo que van rotando en la portada ---- */
+.v4 .zona input {
+  text-overflow: ellipsis;
+}
+.v4 .zona input::placeholder {
+  transition: opacity 0.3s;
+}
+.v4 .zona input.cambia::placeholder {
+  opacity: 0;
+}
