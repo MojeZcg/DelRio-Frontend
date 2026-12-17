@@ -125,8 +125,10 @@
   opacity: 0.22;
   animation: aparecer 0.5s 3.1s both;
 }
+/* Hasta que arranca su recorrido (4 s) estaba quieto en el borde izquierdo. */
 .pulso {
   opacity: 1;
+  animation: aparecer 0.3s 4.05s both;
 }
 .cab .cz {
   overflow: visible;
@@ -987,5 +989,18 @@
 @keyframes cursor {
   50% {
     opacity: 0;
+  }
+}
+
+/* ---- portada: el tendido de fibra nunca cruza el texto ---- */
+.v4 .t1 > p {
+  color: #f1f5ff;
+}
+@media (min-width: 821px) {
+  /* En ventanas anchas y bajas el cable (a 18,3vw del piso) quedaba a la altura
+     del párrafo. El paisaje baja lo que falte para que pase detrás del campo. */
+  .escena .paisaje {
+    translate: 0
+      max(0px, min(16vh, 160px) + 420px + 18.3vw - max(100svh, 640px));
   }
 }
