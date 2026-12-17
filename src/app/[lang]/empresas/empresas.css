@@ -30,9 +30,9 @@
     scroll-margin-top: 90px;
   }
   :where(.corp) .wrap {
-    max-width: 1200px;
+    max-width: var(--caja);
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 var(--canal);
   }
   :where(.corp) .btn {
     position: relative;

@@ -441,7 +441,8 @@
   z-index: 2;
 }
 .v4 main .builder .in {
-  max-width: 1140px;
+  max-width: var(--caja);
+  padding-inline: var(--canal);
 }
 @media (max-width: 820px) {
   .v4 main .btn {
@@ -493,9 +494,9 @@
   padding-block: 72px;
 }
 .v4 main .ops-h {
-  max-width: 1140px;
+  max-width: var(--caja);
   margin: 0 auto 28px;
-  padding-inline: 24px;
+  padding-inline: var(--canal);
   box-sizing: border-box;
 }
 .v4 main .ops .ops-h h2 {
@@ -535,10 +536,10 @@
     padding-block: 56px;
   }
   .v4 main .ops .ops-a {
-    padding-inline: 20px;
+    padding-inline: var(--canal);
   }
   .v4 main .ops .ops-h {
-    padding-inline: 20px;
+    padding-inline: var(--canal);
     margin-bottom: 20px;
   }
   .v4 main .ops .ops-p {
@@ -588,7 +589,7 @@
 .v4 main .ops-sin .ops-g {
   grid-template-columns: minmax(0, 460px);
   justify-content: center;
-  padding-inline: 20px;
+  padding-inline: var(--canal);
 }
 .v4 main .ops-l > li {
   animation: aparecer 0.6s both;
@@ -996,16 +997,22 @@
 .v4 .t1 > p {
   color: #f1f5ff;
 }
+/* Misma caja que el menú: el título arranca en la línea del logo. */
+.v4 .escena .fijo .wrap {
+  max-width: var(--caja) !important;
+  padding-inline: var(--canal) !important;
+}
 @media (min-width: 821px) {
-  /* Misma caja que el menú: el título arranca en la línea del logo. */
-  .v4 .escena .fijo .wrap {
-    max-width: 1280px !important;
-    padding-inline: 28px !important;
-  }
   /* En ventanas anchas y bajas el cable (a 19,5vw del piso) quedaba a la altura
      del párrafo. El paisaje baja lo que falte para que pase detrás del campo. */
   .escena .paisaje {
     translate: 0
       max(0px, min(16vh, 160px) + 440px + 19.5vw - max(100svh, 640px));
   }
+}
+
+/* ---- preguntas: la sección usa la caja entera, como las demás ---- */
+.v4 main .faq {
+  display: block;
+  max-width: none;
 }

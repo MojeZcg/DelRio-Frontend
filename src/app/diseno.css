@@ -2326,9 +2326,13 @@
 :where(.v4) .nos dl > div:nth-child(3) {
   border-color: var(--c5);
 }
-.v4 main .wrap,
+.v4 main .wrap {
+  max-width: var(--caja);
+  padding-inline: var(--canal);
+}
 .v4 main .w {
-  max-width: 1140px;
+  width: calc(100% - 2 * var(--canal));
+  max-width: calc(var(--caja) - 2 * var(--canal));
 }
 :where(.v4) .t1,
 :where(.v4) .t2 {
@@ -2847,7 +2851,7 @@
   overflow: hidden;
 }
 :where(.v4) .ops-g {
-  --m: max(24px, calc((100vw - 1140px) / 2 + 24px));
+  --m: max(var(--canal), calc((100vw - var(--caja)) / 2 + var(--canal)));
   display: grid;
   grid-template-columns: 370px minmax(0, 1fr);
   gap: 28px;
@@ -3064,15 +3068,15 @@
     gap: 24px;
   }
   :where(.v4) .ops-p {
-    margin-inline: 20px;
+    margin-inline: var(--canal);
     padding: 34px 26px 28px;
   }
   :where(.v4) .ops-n b {
     font-size: 104px;
   }
   :where(.v4) .ops-l {
-    padding: 0 20px 22px;
-    scroll-padding-inline: 20px;
+    padding: 0 var(--canal) 22px;
+    scroll-padding-inline: var(--canal);
     gap: 14px;
   }
   :where(.v4) .ops-l li {
@@ -3084,7 +3088,7 @@
     font-size: 18px;
   }
   :where(.v4) .ops-x {
-    padding-inline: 20px;
+    padding-inline: var(--canal);
   }
   :where(.v4) .ops-b {
     display: none;
