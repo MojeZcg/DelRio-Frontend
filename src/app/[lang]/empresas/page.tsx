@@ -408,10 +408,9 @@ export default async function EmpresasPage({ params }: ParamsIdioma) {
               <h3>{t("Relevamiento")}</h3>
               <p>
                 {t(
-                  "Visitamos el sitio y entendemos tu operación, sedes y requerimientos.",
+                  "Entendemos tu operación, sedes y requerimientos, online o en persona según lo que haya que hacer.",
                 )}
               </p>
-              <span className="t">{t("Semana 1")}</span>
             </div>
             <div className="pstep">
               <span className="num">02</span>
@@ -421,7 +420,6 @@ export default async function EmpresasPage({ params }: ParamsIdioma) {
                   "Modalidad, velocidad, SLA y condiciones comerciales, por escrito.",
                 )}
               </p>
-              <span className="t">{t("Semana 1")}</span>
             </div>
             <div className="pstep">
               <span className="num">03</span>
@@ -431,7 +429,6 @@ export default async function EmpresasPage({ params }: ParamsIdioma) {
                   "Equipamiento profesional y pruebas de rendimiento antes de entregar.",
                 )}
               </p>
-              <span className="t">{t("Semana 2")}</span>
             </div>
             <div className="pstep">
               <span className="num">04</span>
@@ -441,10 +438,8 @@ export default async function EmpresasPage({ params }: ParamsIdioma) {
                   "Ejecutivo asignado, monitoreo y revisión periódica del servicio.",
                 )}
               </p>
-              <span className="t">{t("Permanente")}</span>
             </div>
           </div>
-          <p className="c-note">{t("Los plazos son de ejemplo, a validar.")}</p>
         </div>
       </section>
 

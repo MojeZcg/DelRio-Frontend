@@ -425,22 +425,17 @@ export const servidor = {
   "De la primera reunión": "From the first meeting",
   "a la operación.": "to going live.",
   Relevamiento: "Site survey",
-  "Visitamos el sitio y entendemos tu operación, sedes y requerimientos.":
-    "We visit your site and learn about your business, locations and requirements.",
-  "Semana 1": "Week 1",
+  "Entendemos tu operación, sedes y requerimientos, online o en persona según lo que haya que hacer.":
+    "We learn about your business, locations and requirements, online or on site depending on the work involved.",
   Propuesta: "Proposal",
   "Modalidad, velocidad, SLA y condiciones comerciales, por escrito.":
     "Service option, speed, SLA and commercial terms, in writing.",
   Instalación: "Installation",
   "Equipamiento profesional y pruebas de rendimiento antes de entregar.":
     "Professional equipment and performance tests before handover.",
-  "Semana 2": "Week 2",
   Acompañamiento: "Ongoing support",
   "Ejecutivo asignado, monitoreo y revisión periódica del servicio.":
     "Assigned account manager, monitoring and regular service reviews.",
-  Permanente: "Ongoing",
-  "Los plazos son de ejemplo, a validar.":
-    "Timeframes are examples and subject to confirmation.",
   "personas conectadas a la vez": "people connected at once",
   "Conectividad para eventos": "Connectivity for events",
   "Festivales, ferias y congresos con puntos de acceso para alta densidad, roaming fluido y red segmentada para prensa, producción, organización y público.":

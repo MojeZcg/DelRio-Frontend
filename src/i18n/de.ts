@@ -429,22 +429,17 @@ export const servidor: Record<keyof typeof en.servidor, string> = {
   "De la primera reunión": "Vom ersten Gespräch",
   "a la operación.": "bis zum Betrieb.",
   Relevamiento: "Bestandsaufnahme",
-  "Visitamos el sitio y entendemos tu operación, sedes y requerimientos.":
-    "Wir kommen zu Ihnen und lernen Ihren Betrieb, Ihre Standorte und Anforderungen kennen.",
-  "Semana 1": "Woche 1",
+  "Entendemos tu operación, sedes y requerimientos, online o en persona según lo que haya que hacer.":
+    "Wir lernen Ihren Betrieb, Ihre Standorte und Anforderungen kennen, online oder vor Ort, je nach Aufwand.",
   Propuesta: "Angebot",
   "Modalidad, velocidad, SLA y condiciones comerciales, por escrito.":
     "Serviceart, Tempo, SLA und Konditionen, schriftlich.",
   Instalación: "Installation",
   "Equipamiento profesional y pruebas de rendimiento antes de entregar.":
     "Professionelle Geräte und Leistungstests vor der Übergabe.",
-  "Semana 2": "Woche 2",
   Acompañamiento: "Betreuung",
   "Ejecutivo asignado, monitoreo y revisión periódica del servicio.":
     "Fester Ansprechpartner, Überwachung und regelmäßige Überprüfung des Service.",
-  Permanente: "Dauerhaft",
-  "Los plazos son de ejemplo, a validar.":
-    "Die Zeitangaben sind Beispiele und werden noch bestätigt.",
   "personas conectadas a la vez": "Personen gleichzeitig verbunden",
   "Conectividad para eventos": "Internet für Veranstaltungen",
   "Festivales, ferias y congresos con puntos de acceso para alta densidad, roaming fluido y red segmentada para prensa, producción, organización y público.":
