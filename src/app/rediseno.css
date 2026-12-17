@@ -952,6 +952,7 @@
 /* ---- direcciones de ejemplo que van rotando en la portada ---- */
 .v4 .zona input {
   text-overflow: ellipsis;
+  padding-right: 4px;
 }
 .v4 .zona input::placeholder {
   transition: opacity 0.3s;

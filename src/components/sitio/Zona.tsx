@@ -8,10 +8,11 @@ import { whatsapp } from "@/lib/sitio";
 /** Ejemplos con calles de la zona; ninguno es el domicilio de un cliente. */
 const EJEMPLOS = [
   "Quintana 1281, Perdriel",
-  "Viamonte 4900, Chacras",
-  "Cobos 2500, Agrelo",
-  "Guardia Vieja 1900, Vistalba",
-  "San Martín 1500, Carrodilla",
+  "Sáenz Peña 738, Luján de Cuyo",
+  "Viamonte 4867, Chacras",
+  "Cobos 2394, Agrelo",
+  "Guardia Vieja 1973, Vistalba",
+  "San Martín 1546, Carrodilla",
 ];
 const CADA = 3200;
 const FUNDIDO = 300;
