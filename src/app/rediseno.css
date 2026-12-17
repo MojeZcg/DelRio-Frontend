@@ -997,10 +997,15 @@
   color: #f1f5ff;
 }
 @media (min-width: 821px) {
-  /* En ventanas anchas y bajas el cable (a 18,3vw del piso) quedaba a la altura
+  /* Misma caja que el menú: el título arranca en la línea del logo. */
+  .v4 .escena .fijo .wrap {
+    max-width: 1280px !important;
+    padding-inline: 28px !important;
+  }
+  /* En ventanas anchas y bajas el cable (a 19,5vw del piso) quedaba a la altura
      del párrafo. El paisaje baja lo que falte para que pase detrás del campo. */
   .escena .paisaje {
     translate: 0
-      max(0px, min(16vh, 160px) + 420px + 18.3vw - max(100svh, 640px));
+      max(0px, min(16vh, 160px) + 440px + 19.5vw - max(100svh, 640px));
   }
 }
