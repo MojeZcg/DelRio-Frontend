@@ -949,14 +949,43 @@
   }
 }
 
-/* ---- direcciones de ejemplo que van rotando en la portada ---- */
+/* ---- direcciones de ejemplo que se escriben solas en la portada ---- */
 .v4 .zona input {
   text-overflow: ellipsis;
   padding-right: 4px;
 }
-.v4 .zona input::placeholder {
-  transition: opacity 0.3s;
+.v4 .fijo .zona input.tapado::placeholder {
+  color: transparent;
 }
-.v4 .zona input.cambia::placeholder {
-  opacity: 0;
+.zona .tipeo {
+  position: absolute;
+  left: 24px;
+  top: 6px;
+  line-height: 56px;
+  font-weight: 600;
+  white-space: pre;
+  color: #5a6685;
+  pointer-events: none;
+}
+.zona .tipeo::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.25em;
+  margin-left: 2px;
+  vertical-align: -0.25em;
+  border-radius: 2px;
+  background: #1661ec;
+  animation: cursor 1s steps(1) infinite;
+}
+.zona .tipeo.activo::after {
+  animation: none;
+}
+.zona input:not(:placeholder-shown) ~ .tipeo {
+  display: none;
+}
+@keyframes cursor {
+  50% {
+    opacity: 0;
+  }
 }

@@ -4,6 +4,7 @@ import { useIdioma } from "@/i18n/cliente";
 import { useEffect, useState, type FormEvent } from "react";
 import { trackContactClick } from "@/components/analytics/TrackedContactLink";
 import { whatsapp } from "@/lib/sitio";
+import { cn } from "@/lib/utils";
 
 /** Ejemplos con calles de la zona; ninguno es el domicilio de un cliente. */
 const EJEMPLOS = [
@@ -14,33 +15,53 @@ const EJEMPLOS = [
   "Guardia Vieja 1973, Vistalba",
   "San Martín 1546, Carrodilla",
 ];
-const CADA = 3200;
-const FUNDIDO = 300;
+const LEER = 2200;
 
 /** Consulta de cobertura: abre WhatsApp con la dirección ya escrita. */
 export default function Zona() {
   const { t } = useIdioma();
-  const [ejemplo, setEjemplo] = useState(0);
-  const [cambiando, setCambiando] = useState(false);
-  const [quieto, setQuieto] = useState(false);
+  const [texto, setTexto] = useState(EJEMPLOS[0]);
+  const [vivo, setVivo] = useState(false);
+  const [escribiendo, setEscribiendo] = useState(false);
+  const [enfocado, setEnfocado] = useState(false);
 
-  // Se detiene al entrar al campo: nada se mueve mientras la persona escribe.
+  // Las direcciones se escriben y se borran solas. Al entrar al campo se
+  // detiene: nada se mueve mientras la persona escribe la suya.
   useEffect(() => {
-    if (quieto || matchMedia("(prefers-reduced-motion: reduce)").matches)
+    if (enfocado || matchMedia("(prefers-reduced-motion: reduce)").matches)
       return;
-    let fundido: ReturnType<typeof setTimeout>;
-    const reloj = setInterval(() => {
-      setCambiando(true);
-      fundido = setTimeout(() => {
-        setEjemplo((i) => (i + 1) % EJEMPLOS.length);
-        setCambiando(false);
-      }, FUNDIDO);
-    }, CADA);
-    return () => {
-      clearInterval(reloj);
-      clearTimeout(fundido);
+    let reloj: ReturnType<typeof setTimeout>;
+    let n = 0;
+    let largo = EJEMPLOS[0].length;
+    let borrando = false;
+
+    const paso = () => {
+      const completo = EJEMPLOS[n];
+      let espera: number;
+      if (!borrando && largo === completo.length) {
+        borrando = true;
+        espera = LEER;
+      } else if (borrando && largo === 0) {
+        borrando = false;
+        n = (n + 1) % EJEMPLOS.length;
+        espera = 260;
+      } else {
+        largo += borrando ? -1 : 1;
+        // Ritmo de una persona: tecleo parejo y una pausa en la coma.
+        espera = borrando
+          ? 20
+          : completo[largo - 1] === ","
+            ? 220
+            : 45 + Math.random() * 55;
+      }
+      setVivo(true);
+      setEscribiendo(espera !== LEER);
+      setTexto(EJEMPLOS[n].slice(0, largo));
+      reloj = setTimeout(paso, espera);
     };
-  }, [quieto]);
+    reloj = setTimeout(paso, 600);
+    return () => clearTimeout(reloj);
+  }, [enfocado]);
 
   function consultar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -67,15 +88,20 @@ export default function Zona() {
           id="direccion"
           name="direccion"
           autoComplete="street-address"
-          placeholder={EJEMPLOS[ejemplo]}
-          className={cambiando ? "cambia" : undefined}
-          onFocus={() => {
-            setQuieto(true);
-            setCambiando(false);
-          }}
-          onBlur={() => setQuieto(false)}
+          placeholder={EJEMPLOS[0]}
+          className={vivo && !enfocado ? "tapado" : undefined}
+          onFocus={() => setEnfocado(true)}
+          onBlur={() => setEnfocado(false)}
           required
         />
+        {vivo && !enfocado && (
+          <span
+            className={cn("tipeo", escribiendo && "activo")}
+            aria-hidden="true"
+          >
+            {texto}
+          </span>
+        )}
         <button className="btn">{t("Comprobar disponibilidad")}</button>
       </div>
     </form>
