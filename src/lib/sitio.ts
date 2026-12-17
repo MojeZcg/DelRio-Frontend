@@ -26,6 +26,9 @@ export type Plan = {
   recomendado?: boolean;
 };
 
+/** Los Full llevan el mismo nombre que su plan común: "Full" lo agrega la página. */
+export type PlanesHogar = { planes: Plan[]; full: Plan[] };
+
 /** Copia de lo publicado en Celeris (12/2026), por si no responde. */
 export const planesDeReserva: Plan[] = [
   {
@@ -56,6 +59,13 @@ export const planesDeReserva: Plan[] = [
     para: "Casas grandes, juegos en línea y trabajo remoto.",
     color: "#24228f",
   },
+];
+
+const [esencial, standard, elite] = planesDeReserva;
+export const fullDeReserva: Plan[] = [
+  { ...esencial, precio: 29900, sinImpuestos: 24711 },
+  { ...standard, precio: 39700, sinImpuestos: 32810 },
+  { ...elite, precio: 47000, sinImpuestos: 38843 },
 ];
 
 export const COLORES = ["#13c08f", "#ffd200", "#1e9bff", "#ff3dbb", "#ff9a3c"];

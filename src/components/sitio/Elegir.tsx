@@ -3,7 +3,7 @@
 import { useIdioma } from "@/i18n/cliente";
 import { useState } from "react";
 import type { ClaveCliente } from "@/i18n/textos";
-import { pesos, type Plan } from "@/lib/sitio";
+import { pesos, type PlanesHogar } from "@/lib/sitio";
 import { BotonWhatsApp } from "./BotonWhatsApp";
 
 const PREGUNTAS: { q: ClaveCliente; r: ClaveCliente[] }[] = [
@@ -24,11 +24,12 @@ const CASA: ClaveCliente[] = [
   "Para cubrir todo conviene un trazado de red interna. Lo cotizamos aparte.",
 ];
 
-export default function Elegir({ planes }: { planes: Plan[] }) {
+export default function Elegir({ planes, full: planesFull }: PlanesHogar) {
   const { t, lang } = useIdioma();
   const [r, setR] = useState([1, 0, 0, 0]);
   const plan = planes[Math.min(planes.length - 1, r[0] + r[2])];
   const full = r[3] === 1;
+  const elegido = full ? planesFull.find((p) => p.megas === plan.megas) : plan;
   const nombre = `${plan.nombre}${full ? " Full" : ""}`;
 
   return (
@@ -62,9 +63,9 @@ export default function Elegir({ planes }: { planes: Plan[] }) {
             <b key={plan.megas}>{plan.megas}</b> {t("megas")}
           </p>
           <p className="el-p">
-            {full
-              ? t("Precio a cotizar")
-              : `${pesos(plan.precio, lang)} ${t("por mes")}`}
+            {elegido
+              ? `${pesos(elegido.precio, lang)} ${t("por mes")}`
+              : t("Precio a cotizar")}
           </p>
           <p>
             {t("Plan {nombre}", { nombre })}.{" "}

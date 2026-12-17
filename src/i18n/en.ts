@@ -42,7 +42,6 @@ export const cliente = {
   "IP fija*": "Static IP*",
   "Factura A o B": "Factura A or B (invoice types)",
   "Soporte prioritario": "Priority support",
-  "Pedir cotización": "Request a quote",
   "Contratá ahora": "Sign up now",
   "* Estos servicios están sujetos a disponibilidad técnica y condiciones de red.":
     "* These services are subject to technical availability and network conditions.",

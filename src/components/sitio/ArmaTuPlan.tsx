@@ -3,7 +3,7 @@
 import { useIdioma } from "@/i18n/cliente";
 import { useState } from "react";
 import type { ClaveCliente } from "@/i18n/textos";
-import { pesos, type Plan } from "@/lib/sitio";
+import { pesos, type PlanesHogar } from "@/lib/sitio";
 import { cn } from "@/lib/utils";
 import { BotonWhatsApp } from "./BotonWhatsApp";
 
@@ -28,13 +28,6 @@ const WIFI: Opcional[] = [
     t: "Trazado de red interna",
     d: "Cableado a cada ambiente, oficina o local",
     resumen: "Red interna, trazado completo",
-  },
-];
-const EXTRAS: Opcional[] = [
-  {
-    t: "IP fija",
-    d: "Para cámaras, servidores o acceso remoto",
-    resumen: "Beneficios Full, IP fija",
   },
 ];
 const PASOS: ClaveCliente[] = ["Velocidad", "WiFi en casa", "Extras"];
@@ -76,19 +69,24 @@ function Opcion({
   );
 }
 
-export default function ArmaTuPlan({ planes }: { planes: Plan[] }) {
+export default function ArmaTuPlan({ planes, full: planesFull }: PlanesHogar) {
   const { t, lang } = useIdioma();
   const [paso, setPaso] = useState(0);
   const [vel, setVel] = useState(Math.min(1, planes.length - 1));
   const [wifi, setWifi] = useState(0);
-  const [extras, setExtras] = useState<number[]>([]);
+  const [ipFija, setIpFija] = useState(false);
 
   const plan = planes[vel];
-  const aCotizar = [
+  // La IP fija viene con el plan Full: suma la diferencia entre los dos precios.
+  const full = planesFull.find((p) => p.megas === plan.megas);
+  const diferencia = full && full.precio - plan.precio;
+  const total = plan.precio + (ipFija ? (diferencia ?? 0) : 0);
+  const resumenes: Opcional["resumen"][] = [
     WIFI[wifi].resumen,
-    ...EXTRAS.filter((_, i) => extras.includes(i)).map((e) => e.resumen),
-  ].filter((x) => x !== "");
-  const mensaje = `¡Hola! Armé mi plan en la web: Plan ${plan.nombre} de ${plan.megas} megas (${pesos(plan.precio)} por mes)${aCotizar.length ? `. A cotizar: ${aCotizar.join("; ")}` : ""}.`;
+    ipFija && !full ? "Beneficios Full, IP fija" : "",
+  ];
+  const aCotizar = resumenes.filter((x) => x !== "");
+  const mensaje = `¡Hola! Armé mi plan en la web: Plan ${plan.nombre}${ipFija && full ? " Full, con IP fija," : ""} de ${plan.megas} megas (${pesos(total)} por mes)${aCotizar.length ? `. A cotizar: ${aCotizar.join("; ")}` : ""}.`;
 
   return (
     <section className="builder" id="armar">
@@ -111,6 +109,12 @@ export default function ArmaTuPlan({ planes }: { planes: Plan[] }) {
               </span>
               <span>{pesos(plan.precio, lang)}</span>
             </div>
+            {ipFija && diferencia !== undefined && (
+              <div className="row">
+                <span>{t("Beneficios Full, IP fija")}</span>
+                <span>+ {pesos(diferencia, lang)}</span>
+              </div>
+            )}
             {aCotizar.map((a) => (
               <div className="row" key={a}>
                 <span>{t(a)}</span>
@@ -119,7 +123,7 @@ export default function ArmaTuPlan({ planes }: { planes: Plan[] }) {
             ))}
             <div className="tot">
               <span>{t("Total mensual*")}</span>
-              <b>{pesos(plan.precio, lang)}</b>
+              <b>{pesos(total, lang)}</b>
             </div>
             <BotonWhatsApp mensaje={mensaje} etiqueta="home_arma_tu_plan">
               {t("Enviar por WhatsApp")}
@@ -178,21 +182,19 @@ export default function ArmaTuPlan({ planes }: { planes: Plan[] }) {
                   onClick={() => setWifi(i)}
                 />
               ))}
-            {paso === 2 &&
-              EXTRAS.map((e, i) => (
-                <Opcion
-                  key={e.t}
-                  activa={extras.includes(i)}
-                  titulo={t(e.t)}
-                  detalle={t(e.d)}
-                  valor={t("A cotizar")}
-                  onClick={() =>
-                    setExtras((x) =>
-                      x.includes(i) ? x.filter((y) => y !== i) : [...x, i],
-                    )
-                  }
-                />
-              ))}
+            {paso === 2 && (
+              <Opcion
+                activa={ipFija}
+                titulo={t("IP fija")}
+                detalle={t("Para cámaras, servidores o acceso remoto")}
+                valor={
+                  diferencia === undefined
+                    ? t("A cotizar")
+                    : `+ ${pesos(diferencia, lang)}`
+                }
+                onClick={() => setIpFija(!ipFija)}
+              />
+            )}
           </div>
           {paso < 2 ? (
             <button

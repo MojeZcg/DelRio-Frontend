@@ -156,6 +156,9 @@
   border-radius: 8px;
   background: #0c2a78;
 }
+.selector[hidden] {
+  display: none;
+}
 .selector::before {
   content: "";
   position: absolute;

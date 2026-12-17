@@ -39,14 +39,14 @@ export const generateMetadata = ({ params }: ParamsIdioma) =>
 
 export default async function InternetHogarPage({ params }: ParamsIdioma) {
   await fijarIdioma(params);
-  const planes = await leerPlanes();
+  const { planes, full } = await leerPlanes();
 
   return (
     <div className="v4 hog">
       <main>
         <PortadaHogar />
-        <Planes planes={planes} />
-        <Elegir planes={planes} />
+        <Planes planes={planes} full={full} />
+        <Elegir planes={planes} full={full} />
         <Beneficios />
         <TablaPlanes planes={planes} />
         <Pasos />

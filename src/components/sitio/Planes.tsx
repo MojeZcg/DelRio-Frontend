@@ -2,14 +2,15 @@
 
 import { useIdioma } from "@/i18n/cliente";
 import { useState, type CSSProperties } from "react";
-import { pesos, type Plan } from "@/lib/sitio";
+import { pesos, type PlanesHogar } from "@/lib/sitio";
 import { cn } from "@/lib/utils";
 import { BotonWhatsApp } from "./BotonWhatsApp";
 
-export default function Planes({ planes }: { planes: Plan[] }) {
+export default function Planes({ planes, full: planesFull }: PlanesHogar) {
   const { t, lang } = useIdioma();
-  const maximo = Math.max(...planes.map((p) => p.megas));
   const [full, setFull] = useState(false);
+  const visibles = full ? planesFull : planes;
+  const maximo = Math.max(...visibles.map((p) => p.megas));
 
   return (
     <section className="planes" id="planes">
@@ -25,6 +26,7 @@ export default function Planes({ planes }: { planes: Plan[] }) {
           </div>
           <div
             className={cn("selector", full && "der")}
+            hidden={!planesFull.length}
             role="group"
             aria-label={t("Tipo de plan")}
           >
@@ -44,8 +46,8 @@ export default function Planes({ planes }: { planes: Plan[] }) {
             </button>
           </div>
         </div>
-        <ul id="plans" className={cn(planes.length !== 3 && "otros")}>
-          {planes.map((p) => (
+        <ul id="plans" className={cn(visibles.length !== 3 && "otros")}>
+          {visibles.map((p) => (
             <li
               key={p.nombre}
               className={cn("pk", p.recomendado && "rec")}
@@ -72,15 +74,9 @@ export default function Planes({ planes }: { planes: Plan[] }) {
               </div>
               <div className="pk-b">
                 <p className="pk-p">
-                  {full ? (
-                    <b>{t("A cotizar")}</b>
-                  ) : (
-                    <>
-                      <b>{pesos(p.precio, lang)}</b> {t("por mes")}
-                    </>
-                  )}
+                  <b>{pesos(p.precio, lang)}</b> {t("por mes")}
                 </p>
-                {!full && p.sinImpuestos !== null && (
+                {p.sinImpuestos !== null && (
                   <small>
                     {t("Sin impuestos nacionales:")}{" "}
                     {pesos(p.sinImpuestos, lang)}
@@ -104,9 +100,9 @@ export default function Planes({ planes }: { planes: Plan[] }) {
                 )}
                 <BotonWhatsApp
                   mensaje={`¡Hola! Quiero saber más sobre el Plan ${p.nombre}${full ? " Full" : ""}`}
-                  etiqueta={`pricing_hogar_plan_${p.nombre.toLowerCase()}`}
+                  etiqueta={`pricing_hogar_plan_${p.nombre.toLowerCase()}${full ? "_full" : ""}`}
                 >
-                  {full ? t("Pedir cotización") : t("Contratá ahora")}
+                  {t("Contratá ahora")}
                 </BotonWhatsApp>
               </div>
             </li>

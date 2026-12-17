@@ -45,7 +45,6 @@ export const cliente: Record<keyof typeof en.cliente, string> = {
   "IP fija*": "Feste IP*",
   "Factura A o B": "Factura A oder B (Rechnungsarten)",
   "Soporte prioritario": "Bevorzugter Support",
-  "Pedir cotización": "Angebot anfordern",
   "Contratá ahora": "Jetzt bestellen",
   "* Estos servicios están sujetos a disponibilidad técnica y condiciones de red.":
     "* Diese Leistungen hängen von der technischen Verfügbarkeit und den Netzbedingungen ab.",

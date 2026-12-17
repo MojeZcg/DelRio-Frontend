@@ -41,7 +41,7 @@ export const generateMetadata = ({ params }: ParamsIdioma) =>
 
 export default async function Home({ params }: ParamsIdioma) {
   await fijarIdioma(params);
-  const planes = await leerPlanes();
+  const { planes, full } = await leerPlanes();
 
   return (
     <div className="v4 ini">
@@ -75,8 +75,8 @@ export default async function Home({ params }: ParamsIdioma) {
           </div>
         </div>
         <Portada />
-        <Planes planes={planes} />
-        <ArmaTuPlan planes={planes} />
+        <Planes planes={planes} full={full} />
+        <ArmaTuPlan planes={planes} full={full} />
         <PorQue foto="2" />
         <Opiniones />
         <RedInterna />
